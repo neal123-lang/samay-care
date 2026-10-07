@@ -41,7 +41,7 @@ export default function ContactPage() {
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <a
-            href="tel:+917210000700"
+            href="tel:+917065000703"
             className="flex items-center gap-3 rounded-2xl border border-border bg-white p-5 hover:border-teal/40 hover:bg-teal-light/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
           >
             <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-light">
@@ -49,7 +49,7 @@ export default function ContactPage() {
             </span>
             <span>
               <span className="block text-sm font-semibold text-navy">Call us</span>
-              <span className="block text-sm text-text-muted">+91 72100 00700</span>
+              <span className="block text-sm text-text-muted">+91-7065000703</span>
             </span>
           </a>
 

@@ -5,7 +5,7 @@ import { Logo } from "@/components/site/Logo";
 import { footerColumns } from "@/data/footer";
 
 const contactDetails = [
-  { icon: Phone, label: "+91 72100 00700", href: "tel:+917210000700" },
+  { icon: Phone, label: "+91-7065000703", href: "tel:+917065000703" },
   { icon: Mail, label: "hello@samaycare.com", href: "mailto:hello@samaycare.com" },
   { icon: GlobeIcon, label: "www.samaycare.com", href: "https://samaycare.com" },
 ];
