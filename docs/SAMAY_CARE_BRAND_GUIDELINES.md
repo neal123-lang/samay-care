@@ -482,6 +482,35 @@ Do not add shadows.
 
 Do not place the logo on visually noisy photography without sufficient contrast.
 
+## Logo and header: single source of truth
+
+Every Samay Care platform (samaycare.com, care.samaycare.com, and any future subdomain) uses ONE logo file and ONE header format. Do not copy the file into other repositories and do not create per-platform variants.
+
+**Logo file** (transparent PNG, 1442 x 350 px, aspect ratio about 4.12:1):
+
+> https://samaycare.com/brand/samaycare_logo.png
+
+- Source in the website repo: `public/brand/samaycare_logo.png`. Change the logo there only.
+- The same file is used on the web, in the app header and in emails.
+- Alt text: "Samay Care — Making Healthcare Convenient"
+- Naming standard for all brand assets: `samaycare_<asset>[_<variant>].<ext>` (snake_case, always prefixed). Example: `samaycare_logo.png`. Never use generic names such as `logo.png`.
+
+**Logo size** (height sets the size, width stays automatic):
+
+| Where | Height |
+|---|---|
+| Header, under 640px wide | 44px |
+| Header, 640px and wider | 48px |
+| Email header | 36px |
+
+**Header format** (reference code: `components/site/Header.tsx`, `components/site/Logo.tsx`):
+
+- Sticky at the top, white at 95% opacity with background blur.
+- Content in a centred container, max width 1440px; side padding 24px (mobile), 32px (sm), 40px (lg); top and bottom padding 14px.
+- Resulting header height: about 72px on mobile, 76px from 640px up.
+- Logo left-aligned and linking to home. Full navigation from 1280px wide; below that, a 40px menu button.
+- After scrolling more than 8px, a 1px bottom shadow `rgba(16,43,58,0.08)`.
+
 ---
 
 # 17. LOGO CLEAR SPACE
