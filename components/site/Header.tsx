@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/site/Logo";
 import { CitySelector } from "@/components/site/CitySelector";
 import { CityAwareCta } from "@/components/site/CityAwareCta";
+import { Button } from "@/components/ui/Button";
 import { navLinks } from "@/data/nav";
 
 export function Header() {
@@ -36,11 +37,11 @@ export function Header() {
       }`}
     >
       <Container className="flex items-center justify-between py-3.5">
-        <Link href="/#top" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal">
+        <Link href="/#top" className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal">
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-4 px-1 2xl:gap-6 2xl:px-4 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -52,9 +53,12 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap xl:flex">
           <CitySelector />
-          <CityAwareCta location="header" size="md" />
+          <Button href="/contact" variant="secondary" size="md" className="!px-4 !py-2 text-sm">
+            Contact
+          </Button>
+          <CityAwareCta location="header" size="md" className="!px-4 !py-2 text-sm whitespace-nowrap" />
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
@@ -85,6 +89,13 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/contact"
+              onClick={() => setIsMenuOpen(false)}
+              className="rounded-lg px-2 py-3 text-base font-medium text-text hover:bg-teal-light hover:text-teal-dark"
+            >
+              Contact
+            </Link>
             <CityAwareCta
               location="mobile_menu"
               className="mt-2 w-full"

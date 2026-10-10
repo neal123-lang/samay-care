@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { fetchPublicServices, formatMinutesBefore, formatGstPercent } from "@/lib/refundPolicy";
+import { LegalDocument, legalLinkClass, type LegalSection } from "@/components/legal/LegalDocument";
+import { describeTier, fetchPublicServices, formatGstPercent } from "@/lib/refundPolicy";
 
 const socialImage = {
   url: "/images/samay-care-social-share.png",
@@ -34,117 +33,189 @@ export const metadata: Metadata = {
 // snapshot. See lib/refundPolicy.ts.
 export const dynamic = "force-dynamic";
 
+const strong = "text-navy";
+
 export default async function RefundPolicyPage() {
-  const services = await fetchPublicServices();
+  const result = await fetchPublicServices();
+  const services = result?.services.filter((s) => s.cancellationTiers?.length > 0) ?? [];
 
-  return (
-    <div className="py-16 lg:py-24">
-      <Container className="max-w-3xl">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Refund & Cancellation Policy" }]} />
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          Refund & Cancellation Policy
-        </h1>
-        <p className="mt-3 text-base leading-7 text-text-muted">
-          This page covers the <strong className="text-navy">Samay Care assistance fee</strong> only.
-          Hospital charges — doctor&rsquo;s fees, diagnostics, medicines — are paid by you directly
-          to the hospital and refunded under the hospital&rsquo;s own rules; Samay Care never holds
-          that money.
+  const sections: LegalSection[] = [
+    {
+      id: "what-can-be-refunded",
+      title: "What can be refunded",
+      body: (
+        <p>
+          Only the <strong className={strong}>Samay Care assistance fee</strong> &mdash; the amount you
+          pay us. Doctor fees, tests, medicines and any other hospital charges are paid directly to
+          the hospital and are refunded &mdash; or not &mdash; under the hospital&rsquo;s own rules.
+          We never hold that money and cannot return it.
         </p>
+      ),
+    },
+    {
+      id: "cancellation-tiers",
+      title: "Cancellation tiers",
+      body: (
+        <>
+          <p>
+            A refund is a percentage of what you actually paid,{" "}
+            <strong className={strong}>including the GST</strong> on it &mdash; tax on a service that
+            was not delivered goes back with it. The notice is measured against the start time of the
+            booking, and a cancellation exactly on a boundary is treated as the more generous side.
+          </p>
 
-        {services && services.length > 0 ? (
-          <div className="mt-10 space-y-6">
-            {services
-              .filter((s) => s.cancellationTiers?.length > 0)
-              .map((service) => (
-                <div key={service.key} className="rounded-2xl border border-border bg-white p-6">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="text-lg font-semibold text-navy">{service.name}</h2>
-                    <p className="text-sm text-text-muted">
-                      {service.currency === "INR" ? "₹" : `${service.currency} `}
-                      {service.basePrice} + {formatGstPercent(service.rates.gstBasisPoints)} GST
-                    </p>
-                  </div>
-                  {service.summary ? (
-                    <p className="mt-1.5 text-sm leading-6 text-text-muted">{service.summary}</p>
-                  ) : null}
+          {result && services.length > 0 ? (
+            <div className="space-y-5 pt-2">
+              {services.map((service) => {
+                const tiers = [...service.cancellationTiers].sort(
+                  (a, b) => b.minMinutesBefore - a.minMinutesBefore
+                );
+                return (
+                  <div key={service.key} className="rounded-2xl border border-border bg-white p-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-lg font-semibold text-navy">{service.name}</h3>
+                      <p className="text-sm text-text-muted">
+                        Assistance fee {service.currency === "INR" ? "₹" : `${service.currency} `}
+                        {service.basePrice} + {formatGstPercent(result.gstBasisPoints)} GST
+                      </p>
+                    </div>
+                    {service.summary ? (
+                      <p className="mt-1 text-sm leading-6 text-text-muted">{service.summary}</p>
+                    ) : null}
 
-                  <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
-                    {service.cancellationTiers.map((tier, index) => (
-                      <li
-                        key={`${tier.minMinutesBefore}-${index}`}
-                        className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
-                      >
+                    <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
+                      {tiers.map((tier, index) => (
+                        <li
+                          key={`${tier.minMinutesBefore}-${index}`}
+                          className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
+                        >
+                          <span className="flex items-center gap-2 text-text">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                            {describeTier(tiers, index)}
+                          </span>
+                          <span className="shrink-0 font-semibold text-navy">
+                            {tier.percent === 100 ? "Full refund" : `${tier.percent}% refunded`}
+                          </span>
+                        </li>
+                      ))}
+                      <li className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
                         <span className="flex items-center gap-2 text-text">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
-                          Cancel {formatMinutesBefore(tier.minMinutesBefore)}
+                          <AlertCircle className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
+                          Once the start time has passed
                         </span>
-                        <span className="font-semibold text-navy">{tier.percent}% refund</span>
+                        <span className="shrink-0 font-semibold text-navy">Nothing refunded</span>
                       </li>
-                    ))}
-                    <li className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
-                      <span className="flex items-center gap-2 text-text">
-                        <AlertCircle className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
-                        After your scheduled start time
-                      </span>
-                      <span className="font-semibold text-navy">No refund</span>
-                    </li>
-                  </ul>
-                </div>
-              ))}
-          </div>
-        ) : (
-          <div className="mt-10 rounded-2xl border border-border bg-teal-soft p-6 text-sm leading-6 text-text">
-            <p className="font-semibold text-navy">Current cancellation tiers are shown at booking.</p>
-            <p className="mt-2">
-              We weren&rsquo;t able to load the live cancellation ladder here right now. The exact
-              terms for your booking are always shown on{" "}
-              <a href="https://care.samaycare.com" className="font-medium text-teal hover:text-teal-dark">
-                care.samaycare.com
-              </a>{" "}
-              before you confirm. The policy principles below always apply.
-            </p>
-          </div>
-        )}
-
-        <div className="mt-10 space-y-6 text-base leading-7 text-text">
-          <section>
-            <h2 className="text-xl font-semibold text-navy">Always true, regardless of the tier</h2>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5">
-              <li>
-                If Samay Care or your CareBuddy is unable to deliver the assistance you booked —
-                for example, the hospital cannot see the patient, or a CareBuddy does not arrive —
-                you get a <strong className="text-navy">100% refund</strong> regardless of how much
-                notice was given.
-              </li>
-              <li>
-                Exceptional circumstances outside the standard tiers, including after your
-                scheduled visit time, can be reviewed and approved by a Samay Care admin.
-              </li>
-              <li>
-                Every refund is reviewed and approved by a member of our finance team other than
-                whoever handled your booking.
-              </li>
-              <li>We do not describe a refund as complete until your bank has confirmed it — our
-                payment provider marking it &ldquo;processed&rdquo; is not the same as the money
-                reaching your account. Banks typically take 5–7 working days to credit a refund
-                once it&rsquo;s sent.
-              </li>
-              <li>
-                Refunds go back to the account you paid from. If that fails, we&rsquo;ll contact you
-                to arrange it another way.
-              </li>
-            </ul>
-          </section>
-        </div>
-
-        <p className="mt-10 text-sm text-text-muted">
-          Questions about a specific refund?{" "}
-          <Link href="/contact" className="font-medium text-teal hover:text-teal-dark">
-            Contact us
+                    </ul>
+                  </div>
+                );
+              })}
+              <p className="text-sm text-text-muted">
+                GST is currently charged at {formatGstPercent(result.gstBasisPoints)}.
+              </p>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-border bg-teal-soft p-5 text-sm leading-6 text-text">
+              <p className="font-semibold text-navy">Current cancellation tiers are shown at booking.</p>
+              <p className="mt-2">
+                We weren&rsquo;t able to load the live cancellation ladder here right now. The exact
+                terms for your booking are always shown on{" "}
+                <a href="https://care.samaycare.com" className={legalLinkClass}>
+                  care.samaycare.com
+                </a>{" "}
+                before you confirm. The policy principles on this page always apply.
+              </p>
+            </div>
+          )}
+        </>
+      ),
+    },
+    {
+      id: "when-it-is-not-your-fault",
+      title: "When it is not your fault",
+      body: (
+        <p>
+          If the hospital cannot see your family member, or a CareBuddy does not arrive, you get the{" "}
+          <strong className={strong}>whole fee back</strong> whatever the notice period says. The
+          cancellation tiers exist to cover a slot you booked and released; they do not apply when
+          the failure is ours.
+        </p>
+      ),
+    },
+    {
+      id: "exceptional-circumstances",
+      title: "Exceptional circumstances",
+      body: (
+        <p>
+          Where something outside anyone&rsquo;s control prevents the visit, or where we have simply
+          not done a good job, a Samay Care administrator can approve a refund that the tiers above do
+          not provide for &mdash; including after the appointment time has passed. Ask us; a person
+          reads it.
+        </p>
+      ),
+    },
+    {
+      id: "how-a-refund-is-handled",
+      title: "How a refund is handled",
+      body: (
+        <>
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>
+              You cancel, or we cancel on your behalf. The amount due is worked out immediately from
+              the terms your booking was made under &mdash; not from whatever the policy says later.
+            </li>
+            <li>
+              <strong className={strong}>A person at Samay Care reviews it.</strong> Every refund is
+              approved by somebody in our finance team, and whoever asked for it cannot be the one who
+              approves it.
+            </li>
+            <li>
+              Once approved we send it back to the account you paid from. Banks usually take{" "}
+              <strong className={strong}>5 to 7 working days</strong> to show it.
+            </li>
+            <li>You can see which of those stages your refund is at on the booking itself, at any time.</li>
+          </ol>
+          <p>
+            We will not tell you a refund has arrived until the bank confirms it has &mdash; a payment
+            provider marking it &ldquo;processed&rdquo; is not the same as the money reaching your
+            account. Where a refund cannot be returned to the original account, we contact you to
+            arrange it another way &mdash; there is nothing for you to chase.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "asking-about-a-refund",
+      title: "Asking about a refund",
+      body: (
+        <p>
+          Email{" "}
+          <a href="mailto:hello@samaycare.com" className={legalLinkClass}>
+            hello@samaycare.com
+          </a>{" "}
+          with your booking reference, or use our{" "}
+          <Link href="/contact" className={legalLinkClass}>
+            Contact Us
+          </Link>{" "}
+          page. See also our{" "}
+          <Link href="/terms" className={legalLinkClass}>
+            Terms &amp; Conditions
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className={legalLinkClass}>
+            Privacy Policy
           </Link>
           .
         </p>
-      </Container>
-    </div>
+      ),
+    },
+  ];
+
+  return (
+    <LegalDocument
+      title="Refund & Cancellation Policy"
+      breadcrumb="Refund & Cancellation Policy"
+      updated="These terms apply to the Samay Care assistance fee."
+      sections={sections}
+    />
   );
 }

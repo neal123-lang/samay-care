@@ -51,6 +51,7 @@ html {
      anchor (nav links, "Watch How It Works", etc.) instead of landing with
      the heading hidden underneath it. */
   scroll-padding-top: 88px;
+  scroll-behavior: smooth;
 }
 
 body {

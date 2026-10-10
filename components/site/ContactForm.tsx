@@ -83,7 +83,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-border bg-white p-8 text-center" role="status">
+      <div className="flex flex-col items-center rounded-3xl border border-border bg-white p-8 text-center shadow-[0_20px_60px_rgba(16,43,58,0.08)]" role="status">
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-teal-light">
           <CheckCircle2 className="h-7 w-7 text-teal" aria-hidden="true" />
         </span>
@@ -112,14 +112,14 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-4 rounded-2xl border border-border bg-white p-6"
+      className="relative space-y-3 rounded-3xl border border-border bg-white p-6 shadow-[0_20px_60px_rgba(16,43,58,0.08)]"
       aria-labelledby="contact-form-heading"
     >
       <div>
         <h2 id="contact-form-heading" className="text-xl font-semibold text-navy">
           Send us a message
         </h2>
-        <p className="mt-1 text-sm text-text-muted">All fields are required.</p>
+        <p className="mt-1.5 text-sm text-text-muted">All fields are required.</p>
       </div>
 
       {status === "error" && submitError ? (
@@ -130,6 +130,7 @@ export function ContactForm() {
 
       <Input
         id="contact-name"
+        hideLabel
         label="Full Name"
         icon={User}
         required
@@ -142,6 +143,7 @@ export function ContactForm() {
 
       <Input
         id="contact-email"
+        hideLabel
         label="Email Address"
         icon={Mail}
         required
@@ -154,6 +156,7 @@ export function ContactForm() {
 
       <Input
         id="contact-phone"
+        hideLabel
         label="Mobile Number"
         icon={Phone}
         required
@@ -167,13 +170,14 @@ export function ContactForm() {
       />
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="contact-message" className="text-sm font-medium text-navy">
-          Message<span aria-hidden="true" className="text-teal"> *</span>
+        <label htmlFor="contact-message" className="sr-only">
+          Message
         </label>
         <textarea
           id="contact-message"
           required
-          rows={5}
+          rows={3}
+          placeholder="Message"
           maxLength={CONTACT_MESSAGE_MAX}
           value={form.message}
           onChange={(e) => updateField("message", e.target.value)}
@@ -214,9 +218,7 @@ export function ContactForm() {
         )}
       </Button>
 
-      <p className="text-center text-xs text-text-muted">
-        We&rsquo;ll only use your details to respond to your message.
-      </p>
+      <p className="text-center text-xs text-text-muted">We respect your privacy. No spam, ever.</p>
     </form>
   );
 }
