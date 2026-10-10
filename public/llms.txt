@@ -15,6 +15,7 @@ Samay Care is not a hospital, nursing agency, home-care provider or emergency se
 - [Hospital navigation](https://samaycare.com/services/hospital-navigation)
 - [Medical appointment companion](https://samaycare.com/services/medical-appointment-companion)
 - [Delhi NCR coverage](https://samaycare.com/locations/delhi-ncr)
+- [Guides](https://samaycare.com/guides): plain-language guides to hospital and OPD visits for patients and families
 - [Refund & cancellation policy](https://samaycare.com/refund-policy): live fees and cancellation tiers
 
 ## Booking and contact

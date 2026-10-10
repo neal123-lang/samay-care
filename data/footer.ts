@@ -7,6 +7,7 @@ export const footerColumns = [
       { label: "CareBuddy", href: "/carebuddy" },
       { label: "How It Works", href: "/how-it-works" },
       { label: "About Us", href: "/about" },
+      { label: "Guides", href: "/guides" },
       { label: "FAQ", href: "/faq" },
     ],
   },
