@@ -18,10 +18,10 @@ export const locationPages: LocationPageConfig[] = [
   {
     slug: "delhi-ncr",
     city: "Delhi NCR",
-    seoTitle: "Hospital Companion Service in Delhi NCR | Samay Care",
+    seoTitle: "Delhi NCR Hospital Companion | Gurugram, Noida, Faridabad",
     metaDescription:
-      "Samay Care CareBuddies help patients and families with hospital visits, OPD appointments, navigation, queues and paperwork across Delhi NCR.",
-    h1: "Hospital Companion Service in Delhi NCR",
+      "Samay Care is live across Delhi NCR — Delhi, Gurugram (Gurgaon), Noida and Faridabad. CareBuddies help with hospital visits, OPD appointments, queues and paperwork.",
+    h1: "Hospital Companion Across Delhi NCR",
     primaryKeyword: "hospital companion service Delhi NCR",
     secondaryKeywords: [
       "patient companion Delhi NCR",

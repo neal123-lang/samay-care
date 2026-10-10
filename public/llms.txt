@@ -1,0 +1,23 @@
+# Samay Care
+
+> Samay Care is a healthcare convenience platform operated by Samay Invotech Private Limited. Its CareBuddy service provides trained, verified, non-clinical hospital companions who help patients and families with hospital visits — registration, queues, navigation, paperwork, diagnostics and pharmacy coordination — and keep families informed when they cannot be there. Now live in Delhi NCR (Delhi, Gurugram/Gurgaon, Noida, Faridabad).
+
+Samay Care is not a hospital, nursing agency, home-care provider or emergency service. CareBuddies give no medical advice and take no part in clinical care.
+
+## Key pages
+- [Home](https://samaycare.com/): overview of Samay Care and CareBuddy
+- [CareBuddy](https://samaycare.com/carebuddy): what a CareBuddy does and does not do
+- [How it works](https://samaycare.com/how-it-works): requesting and using a CareBuddy
+- [FAQ](https://samaycare.com/faq): common questions
+- [Hospital companion service](https://samaycare.com/services/hospital-companion)
+- [Patient companion service](https://samaycare.com/services/patient-companion)
+- [OPD assistance](https://samaycare.com/services/opd-assistance)
+- [Hospital navigation](https://samaycare.com/services/hospital-navigation)
+- [Medical appointment companion](https://samaycare.com/services/medical-appointment-companion)
+- [Delhi NCR coverage](https://samaycare.com/locations/delhi-ncr)
+- [Refund & cancellation policy](https://samaycare.com/refund-policy): live fees and cancellation tiers
+
+## Booking and contact
+- Book: https://care.samaycare.com
+- Phone: +91-7065000703
+- Email: hello@samaycare.com

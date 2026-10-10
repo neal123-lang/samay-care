@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "Share your experience of hospital visits and help shape the future of Samay Care.",
     images: [
       {
-        url: "/images/samay-care-social-share.png",
+        url: "/images/samay-care-social-share.jpg",
         width: 1536,
         height: 1024,
         alt: "Samay Care — Your loved one is not alone. Neither are you.",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description: "Share your experience of hospital visits and help shape the future of Samay Care.",
     images: [
       {
-        url: "/images/samay-care-social-share.png",
+        url: "/images/samay-care-social-share.jpg",
         alt: "Samay Care — Your loved one is not alone. Neither are you.",
       },
     ],

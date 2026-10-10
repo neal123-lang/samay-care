@@ -8,8 +8,10 @@ import { CityAwareCta } from "@/components/site/CityAwareCta";
 import { locationPages } from "@/data/locationPages";
 import { servicePages } from "@/data/servicePages";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://samaycare.com";
+
 const socialImage = {
-  url: "/images/samay-care-social-share.png",
+  url: "/images/samay-care-social-share.jpg",
   alt: "Samay Care — Your loved one is not alone. Neither are you.",
 };
 
@@ -62,8 +64,11 @@ export default async function LocationPage({
     "@type": "Service",
     name: location.h1,
     serviceType: "Hospital companion service",
-    provider: { "@type": "Organization", name: "Samay Care" },
-    areaServed: location.city,
+    provider: { "@type": "Organization", name: "Samay Care", url: siteUrl },
+    areaServed:
+      location.slug === "delhi-ncr"
+        ? ["Delhi", "Gurugram", "Noida", "Faridabad"].map((name) => ({ "@type": "City", name }))
+        : { "@type": "City", name: location.city },
     description: location.metaDescription,
   };
 

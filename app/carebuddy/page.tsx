@@ -7,7 +7,7 @@ import { CityAwareCta } from "@/components/site/CityAwareCta";
 import { servicePages } from "@/data/servicePages";
 
 const socialImage = {
-  url: "/images/samay-care-social-share.png",
+  url: "/images/samay-care-social-share.jpg",
   alt: "Samay Care — Your loved one is not alone. Neither are you.",
 };
 

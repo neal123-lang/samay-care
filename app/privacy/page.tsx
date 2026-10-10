@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalDocument, legalLinkClass, type LegalSection } from "@/components/legal/LegalDocument";
 
 const socialImage = {
-  url: "/images/samay-care-social-share.png",
+  url: "/images/samay-care-social-share.jpg",
   alt: "Samay Care — Your loved one is not alone. Neither are you.",
 };
 

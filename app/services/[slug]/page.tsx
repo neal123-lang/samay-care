@@ -7,8 +7,15 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { CityAwareCta } from "@/components/site/CityAwareCta";
 import { servicePages } from "@/data/servicePages";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://samaycare.com";
+
+const delhiNcrAreas = ["Delhi", "Gurugram", "Noida", "Faridabad"].map((name) => ({
+  "@type": "City",
+  name,
+}));
+
 const socialImage = {
-  url: "/images/samay-care-social-share.png",
+  url: "/images/samay-care-social-share.jpg",
   alt: "Samay Care — Your loved one is not alone. Neither are you.",
 };
 
@@ -61,8 +68,8 @@ export default async function ServicePage({
     "@type": "Service",
     name: service.h1,
     serviceType: service.h1,
-    provider: { "@type": "Organization", name: "Samay Care" },
-    areaServed: "Delhi NCR",
+    provider: { "@type": "Organization", name: "Samay Care", url: siteUrl },
+    areaServed: delhiNcrAreas,
     description: service.metaDescription,
   };
 

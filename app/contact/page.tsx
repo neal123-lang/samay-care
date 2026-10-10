@@ -6,25 +6,25 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ContactForm } from "@/components/site/ContactForm";
 
 const socialImage = {
-  url: "/images/samay-care-social-share.png",
+  url: "/images/samay-care-social-share.jpg",
   alt: "Samay Care — Your loved one is not alone. Neither are you.",
 };
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "How to reach Samay Invotech Private Limited about Samay Care and CareBuddy.",
+  description: "Contact Samay Care — call +91-7065000703, email hello@samaycare.com or send us a message about hospital companion support in Delhi NCR.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     url: "/contact",
     title: "Contact Us",
-    description: "How to reach Samay Invotech Private Limited about Samay Care and CareBuddy.",
+    description: "Contact Samay Care — call +91-7065000703, email hello@samaycare.com or send us a message about hospital companion support in Delhi NCR.",
     images: [{ ...socialImage, width: 1536, height: 1024 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Us",
-    description: "How to reach Samay Invotech Private Limited about Samay Care and CareBuddy.",
+    description: "Contact Samay Care — call +91-7065000703, email hello@samaycare.com or send us a message about hospital companion support in Delhi NCR.",
     images: [socialImage],
   },
 };

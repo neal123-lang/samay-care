@@ -21,8 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locationPages.map((l) => `/locations/${l.slug}`),
   ];
 
+  // No <lastmod>: it must reflect when a page's content really changed.
+  // Stamping every URL with the build time on each deploy teaches search
+  // engines to ignore lastmod for this site.
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: new Date(),
   }));
 }
