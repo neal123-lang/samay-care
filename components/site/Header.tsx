@@ -7,7 +7,6 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/site/Logo";
 import { CitySelector } from "@/components/site/CitySelector";
 import { CityAwareCta } from "@/components/site/CityAwareCta";
-import { Button } from "@/components/ui/Button";
 import { navLinks } from "@/data/nav";
 
 export function Header() {
@@ -55,9 +54,6 @@ export function Header() {
 
         <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap xl:flex">
           <CitySelector />
-          <Button href="/contact" variant="secondary" size="md" className="!px-4 !py-2 text-sm">
-            Contact
-          </Button>
           <CityAwareCta location="header" size="md" className="!px-4 !py-2 text-sm whitespace-nowrap" />
         </div>
 
@@ -89,13 +85,6 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              onClick={() => setIsMenuOpen(false)}
-              className="rounded-lg px-2 py-3 text-base font-medium text-text hover:bg-teal-light hover:text-teal-dark"
-            >
-              Contact
-            </Link>
             <CityAwareCta
               location="mobile_menu"
               className="mt-2 w-full"

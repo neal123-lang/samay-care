@@ -5,4 +5,5 @@ export const navLinks = [
   { label: "Healthcare Journey", href: "/#ipd-journey" },
   { label: "For Partners", href: "/#partner-with-us" },
   { label: "About Us", href: "/#about-us" },
+  { label: "Contact", href: "/contact" },
 ] as const;
