@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // cPanel startup file (CommonJS by necessity).
+    "app.js",
   ]),
 ]);
 
