@@ -30,6 +30,21 @@ Triggers: push to `main`, or manually via Actions → Deploy to Production → R
 
 Runtime-only values (Zoho SMTP, Google Sheets, `SAMAYCARE_*` API URLs/keys — see `.env.example` and `docs/PENDING_INTEGRATIONS.md`) live **only** in `/home/rqjyhqfw/samaycare/.env` on the server. The pipeline never reads or writes that file. Restart the app (`touch tmp/restart.txt`) after editing it.
 
+## Contact form email (ZeptoMail)
+
+`/contact` has a form (name, email, phone, message — all required) posting to `/api/contact`. It emails the team and sends the submitter an acknowledgement. These are **server-runtime** values: put them in `/home/rqjyhqfw/samaycare/.env` on the server (not GitHub secrets), then `touch tmp/restart.txt`.
+
+| Variable | Purpose |
+|---|---|
+| `ZEPTOMAIL_TOKEN` | ZeptoMail Mail Agent → SMTP → Send Mail token. Setting it switches all outgoing email to ZeptoMail |
+| `ZEPTOMAIL_HOST` | `smtp.zeptomail.in` (India DC) or `smtp.zeptomail.com` — must match the account's data center |
+| `ZEPTOMAIL_PORT` / `ZEPTOMAIL_USER` | `587` / `emailapikey` (defaults) |
+| `EMAIL_FROM_ADDRESS` | Sender; must be on a domain verified in ZeptoMail (e.g. `noreply@samaycare.com`) |
+| `EMAIL_FROM_NAME` | Display name (default `Samay Care`) |
+| `CONTACT_NOTIFICATION_EMAIL` | Where contact messages go (falls back to `LEAD_NOTIFICATION_EMAIL`, then `hello@samaycare.com`) |
+
+If neither the team email nor the Google Sheet (`ContactMessages` tab, when Sheets is configured) can record a message, the form shows an error telling the visitor to call, so messages are never silently lost. Submissions are limited to 5 per IP per 10 minutes and have a hidden honeypot field.
+
 ## Server facts
 
 - cPanel account `rqjyhqfw` (shared with other sites, each with its own deploy key in `~/.ssh/authorized_keys`).

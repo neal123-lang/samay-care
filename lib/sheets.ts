@@ -1,5 +1,5 @@
 import { google } from "googleapis";
-import type { PollSubmission, PreLaunchLead } from "./types";
+import type { ContactMessage, PollSubmission, PreLaunchLead } from "./types";
 
 function isConfigured(): boolean {
   return Boolean(
@@ -144,6 +144,21 @@ export async function appendLeadToSheet(lead: PreLaunchLead): Promise<boolean> {
   return appendRowToSheet(tabName, row, lead.name, LEAD_SHEET_COLUMNS);
 }
 
+export async function appendContactToSheet(contact: ContactMessage): Promise<boolean> {
+  const tabName = process.env.GOOGLE_CONTACT_SHEET_TAB_NAME ?? "ContactMessages";
+  const row = [
+    contact.submittedAt,
+    contact.name,
+    contact.email,
+    contact.phone,
+    contact.message,
+    contact.source ?? "contact-page",
+    contact.landingPage ?? "",
+    contact.referrer ?? "",
+  ];
+  return appendRowToSheet(tabName, row, contact.name, CONTACT_SHEET_COLUMNS);
+}
+
 export async function appendPollResponseToSheet(submission: PollSubmission): Promise<boolean> {
   const tabName = process.env.GOOGLE_POLL_SHEET_TAB_NAME ?? "PollResponses";
   const row = [
@@ -229,4 +244,15 @@ export const POLL_SHEET_COLUMNS = [
   "Referrer",
   "Q11 Current Age",
   "Q12 City",
+];
+
+export const CONTACT_SHEET_COLUMNS = [
+  "Submitted At",
+  "Name",
+  "Email",
+  "Phone",
+  "Message",
+  "Source",
+  "Landing Page",
+  "Referrer",
 ];

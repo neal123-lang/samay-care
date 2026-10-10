@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Building2, Mail, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { ContactForm } from "@/components/site/ContactForm";
 
 const socialImage = {
   url: "/images/samay-care-social-share.png",
@@ -65,6 +66,10 @@ export default function ContactPage() {
               <span className="block text-sm text-text-muted">hello@samaycare.com</span>
             </span>
           </a>
+        </div>
+
+        <div className="relative mt-8">
+          <ContactForm />
         </div>
 
         <div className="mt-8 rounded-2xl border border-border bg-surface p-5">

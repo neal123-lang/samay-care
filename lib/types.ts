@@ -29,6 +29,17 @@ export type PreLaunchLead = {
   submittedAt: string;
 };
 
+export type ContactMessage = {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  source?: string;
+  landingPage?: string;
+  referrer?: string;
+  submittedAt: string;
+};
+
 export type BookingMode = "meet-at-hospital" | "accompany-from-home";
 
 export type PollSubmission = {

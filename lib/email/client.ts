@@ -1,29 +1,55 @@
 import nodemailer, { type Transporter } from "nodemailer";
 
-let cachedTransporter: Transporter | null = null;
+type Provider = "zeptomail" | "zoho";
 
-function isConfigured(): boolean {
-  return Boolean(
-    process.env.ZOHO_SMTP_HOST &&
-      process.env.ZOHO_SMTP_USER &&
-      process.env.ZOHO_SMTP_PASS
-  );
+let cachedTransporter: Transporter | null = null;
+let cachedProvider: Provider | null = null;
+
+/**
+ * ZeptoMail (preferred) is used when ZEPTOMAIL_TOKEN is set; otherwise falls
+ * back to Zoho SMTP when ZOHO_SMTP_HOST/USER/PASS are set; otherwise null.
+ */
+function getProvider(): Provider | null {
+  if (process.env.ZEPTOMAIL_TOKEN) return "zeptomail";
+  if (process.env.ZOHO_SMTP_HOST && process.env.ZOHO_SMTP_USER && process.env.ZOHO_SMTP_PASS) {
+    return "zoho";
+  }
+  return null;
 }
 
-function getTransporter(): Transporter {
-  if (cachedTransporter) return cachedTransporter;
+function getTransporter(provider: Provider): Transporter {
+  if (cachedTransporter && cachedProvider === provider) return cachedTransporter;
 
-  const port = Number(process.env.ZOHO_SMTP_PORT ?? "465");
-  cachedTransporter = nodemailer.createTransport({
-    host: process.env.ZOHO_SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: {
-      user: process.env.ZOHO_SMTP_USER,
-      pass: process.env.ZOHO_SMTP_PASS,
-    },
-  });
+  if (provider === "zeptomail") {
+    const port = Number(process.env.ZEPTOMAIL_PORT ?? "587");
+    cachedTransporter = nodemailer.createTransport({
+      host: process.env.ZEPTOMAIL_HOST ?? "smtp.zeptomail.in",
+      port,
+      secure: port === 465,
+      auth: {
+        user: process.env.ZEPTOMAIL_USER ?? "emailapikey",
+        pass: process.env.ZEPTOMAIL_TOKEN,
+      },
+    });
+  } else {
+    const port = Number(process.env.ZOHO_SMTP_PORT ?? "465");
+    cachedTransporter = nodemailer.createTransport({
+      host: process.env.ZOHO_SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: {
+        user: process.env.ZOHO_SMTP_USER,
+        pass: process.env.ZOHO_SMTP_PASS,
+      },
+    });
+  }
+  cachedProvider = provider;
   return cachedTransporter;
+}
+
+/** Address emails are sent from. ZeptoMail requires a verified-domain address. */
+export function getFromAddress(): string | undefined {
+  return process.env.EMAIL_FROM_ADDRESS ?? process.env.ZOHO_SMTP_USER;
 }
 
 type SendEmailInput = {
@@ -35,22 +61,23 @@ type SendEmailInput = {
 };
 
 /**
- * Sends via Zoho Mail SMTP if ZOHO_SMTP_HOST/USER/PASS are set (see
+ * Sends via ZeptoMail SMTP (ZEPTOMAIL_TOKEN) or Zoho Mail SMTP (see
  * .env.example); otherwise logs and no-ops, matching the fallback pattern
  * used for the other optional integrations in this project (see
  * docs/PENDING_INTEGRATIONS.md).
  */
 export async function sendEmail(input: SendEmailInput): Promise<boolean> {
-  if (!isConfigured()) {
-    console.info("[email] Zoho SMTP not configured; skipping send to", input.to, "-", input.subject);
+  const provider = getProvider();
+  const fromAddress = getFromAddress();
+  if (!provider || !fromAddress) {
+    console.info("[email] email not configured; skipping send to", input.to, "-", input.subject);
     return false;
   }
 
   const fromName = process.env.EMAIL_FROM_NAME ?? "Samay Care";
-  const fromAddress = process.env.ZOHO_SMTP_USER;
 
   try {
-    await getTransporter().sendMail({
+    await getTransporter(provider).sendMail({
       from: `"${fromName}" <${fromAddress}>`,
       to: input.to,
       replyTo: input.replyTo,
