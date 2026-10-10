@@ -32,9 +32,9 @@ Runtime-only values (Zoho SMTP, Google Sheets, `SAMAYCARE_*` API URLs/keys — s
 
 ## Contact form email (ZeptoMail)
 
-`/contact` has a form (name, email, phone, message — all required) posting to `/api/contact`. It emails the team and sends the submitter an acknowledgement. These are **server-runtime** values: put them in `/home/rqjyhqfw/samaycare/.env` on the server (not GitHub secrets), then `touch tmp/restart.txt`.
+`/contact` has a form (name, email, phone, message — all required) posting to `/api/contact`. It emails the team and sends the submitter an acknowledgement. These are runtime values, but they are managed as **GitHub Actions secrets**: the deploy's "Sync runtime env vars to server .env" step writes them into `/home/rqjyhqfw/samaycare/.env` on every deploy, just before the restart. The step upserts only the keys in the table below, and only for secrets that are set — an unset secret never blanks a value already on the server, and all other `.env` lines (Zoho, Google, etc.) are untouched. Update a value by changing the secret and re-running the workflow (Run workflow). Values travel over ssh stdin, never on a command line.
 
-| Variable | Purpose |
+| Secret / variable | Purpose |
 |---|---|
 | `ZEPTOMAIL_TOKEN` | ZeptoMail Mail Agent → SMTP → Send Mail token. Setting it switches all outgoing email to ZeptoMail |
 | `ZEPTOMAIL_HOST` | `smtp.zeptomail.in` (India DC) or `smtp.zeptomail.com` — must match the account's data center |

@@ -59,6 +59,40 @@ jobs:
         # No --delete: purely additive so .env and tmp/ on the server can never
         # be removed by a deploy.
 
+      - name: Sync runtime env vars to server .env
+        env:
+          ZEPTOMAIL_HOST: ${{ secrets.ZEPTOMAIL_HOST }}
+          ZEPTOMAIL_PORT: ${{ secrets.ZEPTOMAIL_PORT }}
+          ZEPTOMAIL_USER: ${{ secrets.ZEPTOMAIL_USER }}
+          ZEPTOMAIL_TOKEN: ${{ secrets.ZEPTOMAIL_TOKEN }}
+          EMAIL_FROM_ADDRESS: ${{ secrets.EMAIL_FROM_ADDRESS }}
+          EMAIL_FROM_NAME: ${{ secrets.EMAIL_FROM_NAME }}
+          CONTACT_NOTIFICATION_EMAIL: ${{ secrets.CONTACT_NOTIFICATION_EMAIL }}
+        run: |
+          # Upserts ONLY the keys listed here, and only when the secret is set,
+          # so an unset secret never blanks a value already on the server and
+          # every other line in .env (Zoho, Google, etc.) is left untouched.
+          # Values travel over ssh stdin, never on a command line.
+          {
+            echo 'cd "$1" && touch .env'
+            echo 'while IFS= read -r line; do'
+            echo '  [ -n "$line" ] || continue'
+            echo '  key="${line%%=*}"'
+            echo '  grep -v "^${key}=" .env > .env.tmp.$$ || true'
+            echo '  printf "%s\n" "$line" >> .env.tmp.$$'
+            echo '  cat .env.tmp.$$ > .env && rm -f .env.tmp.$$'
+            echo 'done <<'"'"'ENV_PAYLOAD_EOF'"'"
+            for key in ZEPTOMAIL_HOST ZEPTOMAIL_PORT ZEPTOMAIL_USER ZEPTOMAIL_TOKEN \
+                       EMAIL_FROM_ADDRESS EMAIL_FROM_NAME CONTACT_NOTIFICATION_EMAIL; do
+              value="${!key}"
+              [ -n "$value" ] && printf '%s=%s\n' "$key" "$value"
+            done
+            echo 'ENV_PAYLOAD_EOF'
+          } > env_sync.sh
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "bash -s -- '${{ secrets.DEPLOY_PATH }}'" < env_sync.sh
+          rm -f env_sync.sh
+
       - name: Install production dependencies and restart app
         run: |
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} '
