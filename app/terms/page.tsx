@@ -481,7 +481,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         These terms are governed by the laws of India, and any dispute arising from them is subject
-        to the jurisdiction of the competent courts in India. Nothing in these terms limits any right
+        to the exclusive jurisdiction of the courts at Faridabad, Haryana, India. Nothing in these terms limits any right
         you have under Indian law.
       </p>
     ),

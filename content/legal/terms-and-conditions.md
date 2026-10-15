@@ -148,7 +148,7 @@ These terms, together with our Refund & Cancellation Policy, Privacy Policy and 
 
 ## 18. Governing law
 
-These terms are governed by the laws of India, and any dispute arising from them is subject to the jurisdiction of the competent courts in India. Nothing in these terms limits any right you have under Indian law.
+These terms are governed by the laws of India, and any dispute arising from them is subject to the exclusive jurisdiction of the courts at Faridabad, Haryana, India. Nothing in these terms limits any right you have under Indian law.
 
 ## 19. Contact
 
