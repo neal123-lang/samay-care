@@ -2,8 +2,6 @@
 
 *Last updated: October 2026*
 
-> **This text is being finalised.** It is published so that nothing is hidden while the reviewed wording is prepared. What is described below is what the system actually does today. The full terms — including payment, cancellation, liability and dispute resolution — are being prepared with legal advice. If anything here matters to a decision you are making, please ask us first.
-
 ## 1. What Samay Care is
 
 Samay Care is a healthcare convenience platform. A **CareBuddy** is a trained, verified, non-clinical healthcare assistance professional who can meet you at the hospital or accompany you from home, and help with the practical side of a hospital visit — registration, navigation, queues, departments, paperwork, and keeping your family informed.

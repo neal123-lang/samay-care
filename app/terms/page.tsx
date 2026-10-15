@@ -514,15 +514,6 @@ export default function TermsPage() {
       title="Terms & Conditions"
       breadcrumb="Terms & Conditions"
       updated="Last updated: October 2026"
-      notice={
-        <>
-          <strong className="font-semibold text-navy">This text is being finalised.</strong> It is
-          published so that nothing is hidden while the reviewed wording is prepared. What is
-          described below is what the system actually does today. The full terms &mdash; including
-          payment, cancellation, liability and dispute resolution &mdash; are being prepared with
-          legal advice. If anything here matters to a decision you are making, please ask us first.
-        </>
-      }
       sections={sections}
     />
   );
