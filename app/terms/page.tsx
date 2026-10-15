@@ -338,8 +338,7 @@ const sections: LegalSection[] = [
             If Samay Care or your CareBuddy is unable to deliver the assistance you booked through no
             fault of yours, you are entitled to a full refund of the assistance fee. This does not
             apply where the service ends early, or cannot be delivered, because of a dispute, conduct
-            or safety matter described in these terms, or because of the hospital&rsquo;s own
-            processes, delays or decisions.
+            or safety matter described in these terms,.
           </li>
           <li>
             Exceptional circumstances outside the standard policy may be reviewed and approved at

@@ -142,6 +142,22 @@ export default async function RefundPolicyPage() {
       ),
     },
     {
+      id: "when-the-service-ends-early",
+      title: "When the service ends early",
+      body: (
+        <p>
+          If a CareBuddy stops because of a dispute with hospital staff or a doctor, abusive or
+          aggressive conduct, a safety concern, or a request outside the service described in our{" "}
+          <Link href="/terms" className={legalLinkClass}>
+            Terms &amp; Conditions
+          </Link>
+          , the assignment is treated as complete at that point. That is not a failure on our side,
+          so the assistance fee is not refunded. This does not affect the refund described above
+          when the hospital cannot see the patient or a CareBuddy does not arrive.
+        </p>
+      ),
+    },
+    {
       id: "exceptional-circumstances",
       title: "Exceptional circumstances",
       body: (

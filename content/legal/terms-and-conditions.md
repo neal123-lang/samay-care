@@ -102,7 +102,7 @@ You pay Samay Care only for the **CareBuddy assistance fee**, shown to you befor
 
 Cancelling a booking may incur a cancellation charge depending on how much notice you give before your scheduled visit — see our Refund & Cancellation Policy for the current tiers, also shown to you on the booking platform before you confirm. The following always applies, regardless of notice:
 
-- If Samay Care or your CareBuddy is unable to deliver the assistance you booked through no fault of yours, you are entitled to a full refund of the assistance fee. This does not apply where the service ends early, or cannot be delivered, because of a dispute, conduct or safety matter described in these terms, or because of the hospital's own processes, delays or decisions.
+- If Samay Care or your CareBuddy is unable to deliver the assistance you booked through no fault of yours, you are entitled to a full refund of the assistance fee. This does not apply where the service ends early, or cannot be delivered, because of a dispute, conduct or safety matter described in these terms.
 - Exceptional circumstances outside the standard policy may be reviewed and approved at Samay Care's discretion, including after your scheduled visit time.
 - Every refund is reviewed and approved by a member of our finance team other than whoever handled your booking.
 - Once a refund is approved, banks typically take 5–7 working days to credit it back to your original payment method. We will not describe a refund as complete until your bank has confirmed it.
