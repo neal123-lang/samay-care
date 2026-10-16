@@ -10,33 +10,33 @@ Samay Care and the CareBuddy service are operated by **Samay Invotech Private Li
 
 ## 2. What a CareBuddy does
 
-A CareBuddy provides a **convenience layer only** — practical help with the logistics of a hospital visit. Within that, and subject to the rest of these terms, a CareBuddy may:
+A CareBuddy provides a **convenience layer only** — practical help with the logistics of a hospital visit. Within that, and subject to the rest of these terms, a CareBuddy can:
 
-- stand in queues for registration, billing, the pharmacy and diagnostics;
-- help you find and navigate to the right department, counter or floor;
-- fetch drinking water;
-- fill in forms and documents using the information and papers you give them;
-- collect medicines against a prescription you provide;
-- help get tests done — by queuing, submitting the request and collecting reports — while the tests themselves are carried out by the hospital or laboratory; and
-- keep your family informed of progress.
+- Stand in the queue for registration, billing, the pharmacy and diagnostics.
+- Help you find your way to the right department, counter or floor.
+- Get you drinking water.
+- Help fill in forms and documents using the information and papers you give them.
+- Pick up medicines against a prescription you provide.
+- Help get tests done — by queuing, submitting the request and collecting reports — while the tests themselves are carried out by the hospital or laboratory.
+- Keep your family updated on progress.
 
-The service is limited to the above and to what is shown on your booking. A CareBuddy is not obliged to do anything outside it, and may decline to.
+The service covers the above and what is shown on your booking. For anything outside it, a CareBuddy may politely decline.
 
-## 3. What a CareBuddy does not do
+## 3. What a CareBuddy cannot help with
 
 A CareBuddy is **not** a doctor, nurse, paramedic, attendant or other medical professional or caregiver, and does not give medical advice, make clinical decisions, diagnose, administer or advise on medication or perform any medical procedure. Doctors and healthcare professionals provide clinical care; we assist around it.
 
-To protect the privacy and dignity of the patient and of the CareBuddy, a CareBuddy will **not**:
+To protect the privacy and dignity of both the patient and the CareBuddy, a CareBuddy is not able to:
 
-- help the patient change or remove clothing, or enter a changing room, washroom or toilet with the patient;
-- provide personal care of any kind — bathing, toileting, feeding, dressing or hygiene assistance;
-- lift, carry, transfer or physically support the patient, or be responsible for holding the patient up or steady;
-- stay in an examination, procedure or treatment room, or enter a ward, ICU or operating area, unless the hospital permits it and it is part of what you booked; or
-- sign consent forms or make decisions on the patient's behalf.
+- Help the patient change clothes, or go into a changing room, washroom or toilet with the patient.
+- Provide personal care such as bathing, toileting, feeding, dressing or hygiene help.
+- Lift, carry or physically support the patient, or hold the patient steady.
+- Stay in an examination, procedure or treatment room, or enter a ward, ICU or operating area, unless the hospital permits it and it is part of what you booked.
+- Sign consent forms or make decisions on the patient's behalf.
 
-If the patient needs any of this, a family member, the patient's own attendant or hospital staff must provide it.
+If the patient needs any of this, please arrange for a family member, the patient's own attendant or hospital staff to help.
 
-**In an emergency, contact emergency medical services or go to a hospital** — Samay Care is not an emergency response service. If a patient becomes unwell during a visit, a CareBuddy may alert hospital staff or your emergency contact, but is not a first responder and has no duty to assess, treat or manage the patient's condition.
+**In an emergency, contact emergency medical services or go to a hospital** — Samay Care is not an emergency response service. If a patient becomes unwell during a visit, a CareBuddy may try to alert hospital staff or your emergency contact, but is not a first responder and cannot assess, treat or manage the patient's condition.
 
 ## 4. Patient safety and mobility
 
@@ -44,19 +44,19 @@ The patient's physical safety is the responsibility of the patient and of the fa
 
 Samay Care and your CareBuddy are **not responsible for any slip, fall, trip, slide or tipping** of the patient — from a chair, wheelchair, trolley, stretcher or bench, or while sitting, standing, getting on or off, walking, or being moved — even if a CareBuddy is nearby or, as a courtesy, is guiding or pushing a wheelchair. Wheelchairs, trolleys and other equipment belong to the hospital, and their condition and safe use are the hospital's responsibility.
 
-If the patient cannot sit, stand or move safely without physical support, you must arrange a family member, attendant or hospital staff for that purpose. Please tell us before you book about any mobility, balance, cognitive or health condition that is relevant. A CareBuddy may decline to guide or move a patient where they believe it is unsafe.
+If the patient cannot sit, stand or move safely without physical support, please arrange a family member, attendant or hospital staff to help with this. Please tell us before you book about any mobility, balance, cognitive or health condition that is relevant. A CareBuddy may kindly decline to guide or move a patient if it does not feel safe.
 
 ## 5. Disputes and ending the service early
 
-A CareBuddy acts only as your assistant. They do not argue, negotiate or advocate for you or the patient with hospital staff, doctors, security or anyone else.
+A CareBuddy acts only as your assistant, and does not speak, negotiate or advocate for you or the patient with hospital staff, doctors, security or anyone else.
 
-If the patient, the family or anyone accompanying them argues, quarrels, becomes abusive or aggressive with hospital staff, a doctor, security, other patients or a CareBuddy, or if a dispute of any kind arises with hospital staff or a doctor, for any reason, a CareBuddy may immediately stop, hold their position, and treat the assignment as **complete at that stage**. Where that happens:
+If there is an argument or disagreement between the patient, the family or anyone accompanying them and hospital staff, a doctor, security, other patients or a CareBuddy, or the conduct becomes abusive or aggressive, for any reason, a CareBuddy may pause, step back, and treat the assignment as **complete at that stage**. Where that happens:
 
-- Samay Care and the CareBuddy are not responsible for the dispute, its cause or its consequences — including any refusal, delay or change in treatment, loss of queue position, cancelled appointments or additional costs;
-- the CareBuddy is not required to stay, resume, intervene, mediate or represent anyone, and may leave; and
-- the assistance fee remains payable for the booking, and the early end is not treated as a failure by Samay Care to deliver the service.
+- Samay Care and the CareBuddy cannot take responsibility for the dispute, its cause or its consequences — including any refusal, delay or change in treatment, loss of queue position, cancelled appointments or additional costs.
+- The CareBuddy does not need to stay on, resume, step in, mediate or represent anyone, and may leave.
+- The assistance fee remains payable for the booking, and the early end is not treated as a failure by Samay Care to deliver the service.
 
-A CareBuddy may also stop at any time if they feel unsafe, are asked to do something unlawful or outside these terms, or if the patient or family does not follow hospital rules or reasonable instructions.
+A CareBuddy may also step back at any time if they feel unsafe, are asked to do something unlawful or outside these terms, or if hospital rules or reasonable instructions are not followed.
 
 ## 6. Documents, medicines, tests and money
 
@@ -66,11 +66,11 @@ A CareBuddy may also stop at any time if they feel unsafe, are asked to do somet
 
 **Tests and reports.** Tests are performed by the hospital or laboratory. Samay Care is not responsible for sample handling, results, accuracy, interpretation or delays in reports.
 
-**Money and personal items.** Please pay hospital and pharmacy charges yourself, directly, wherever possible. Never share card details, PINs, OTPs or passwords with a CareBuddy. Any cash or item you hand to a CareBuddy is at your own risk. Samay Care is not responsible for the loss, theft or damage of belongings, phones, valuables or original documents and reports — keep them with you.
+**Money and personal items.** Please pay hospital and pharmacy charges yourself, directly, wherever possible. Please do not share card details, PINs, OTPs or passwords with a CareBuddy. We suggest keeping cash and valuables with you, as any cash or item handed to a CareBuddy is at your own risk. Samay Care is not responsible for the loss, theft or damage of belongings, phones, valuables or original documents and reports.
 
 ## 7. Hospital processes and outcomes
 
-Hospitals set their own rules, timings, visitor limits and processes. We do not control waiting times, queue positions, doctor availability, appointment slots, admission, reports, billing or treatment decisions, and we do not guarantee any particular timing or outcome. A CareBuddy may be restricted from entering certain areas, and must follow hospital rules. Hospitals are environments where infections occur; if the patient has a contagious condition, please tell us before the visit.
+Hospitals set their own rules, timings, visitor limits and processes. We do not control waiting times, queue positions, doctor availability, appointment slots, admission, reports, billing or treatment decisions, and we do not guarantee any particular timing or outcome. A CareBuddy may be restricted from entering certain areas, and must follow hospital rules. Hospitals can carry a risk of infection; if the patient has a contagious condition, please let us know before the visit.
 
 ## 8. Service area and availability
 
@@ -109,12 +109,12 @@ Cancelling a booking may incur a cancellation charge depending on how much notic
 
 You agree to provide accurate information when booking (including who the visit is for), to be reachable and available around the scheduled visit time, and to treat your CareBuddy with respect. You also agree to:
 
-- have the patient's consent (or their legal representative's) to be assisted and to share their documents and information with a CareBuddy;
-- make sure a minor, or a patient who is confused, sedated or otherwise unable to look after themselves, is accompanied by a responsible adult family member throughout;
-- tell us about any mobility, health or contagious condition that is relevant to the visit;
-- follow hospital rules and not ask a CareBuddy to do anything unlawful, unsafe or outside the service described in these terms (for example, to skip a queue improperly or to make a payment that is not recorded).
+- Have the patient's consent (or their legal representative's) to be assisted and to share their documents and information with a CareBuddy.
+- Make sure a minor, or a patient who is confused, sedated or otherwise unable to look after themselves, is accompanied by a responsible adult family member throughout.
+- Tell us about any mobility, health or contagious condition that is relevant to the visit.
+- Follow hospital rules, and please do not ask a CareBuddy to do anything unlawful, unsafe or outside the service described in these terms (for example, to skip a queue improperly or to make a payment that is not recorded).
 
-Samay Care may decline or cancel a booking that appears fraudulent, abusive, or outside the scope of a non-clinical assistance service.
+Samay Care may decline or cancel a booking if the details appear incorrect or misleading, the request is abusive, or it falls outside the scope of a non-clinical assistance service.
 
 ## 15. Limitation of liability
 
@@ -122,13 +122,13 @@ Samay Care and your CareBuddy provide non-clinical coordination and convenience 
 
 To the fullest extent permitted by law, Samay Care, its directors, employees and CareBuddies are not liable for any loss, injury, harm, damage or cost, whether direct or indirect, arising from or connected with:
 
-- a fall, slip or other physical incident involving the patient, as described in Patient safety and mobility above;
-- a dispute between the patient or family and hospital staff, a doctor or anyone else, or the early end of the service as described above;
-- the patient's medical condition, a change in it, or any act or omission of the hospital, laboratory, pharmacy, doctor or other third party;
-- incorrect, incomplete or outdated information or documents provided by you, or forms completed from them;
-- delays, queues, rescheduling, refusals or outcomes beyond our control;
-- loss, theft or damage of belongings, money or documents; or
-- a CareBuddy declining or being unable to do something outside the service or the privacy boundaries described in these terms.
+- A fall, slip or other physical incident involving the patient, as described in Patient safety and mobility above.
+- A dispute between the patient or family and hospital staff, a doctor or anyone else, or the early end of the service as described above.
+- The patient's medical condition, a change in it, or any act or omission of the hospital, laboratory, pharmacy, doctor or other third party.
+- Incorrect, incomplete or outdated information or documents provided by you, or forms completed from them.
+- Delays, queues, rescheduling, refusals or outcomes beyond our control.
+- Loss, theft or damage of belongings, money or documents.
+- A CareBuddy declining or being unable to do something outside the service or the privacy boundaries described in these terms.
 
 Our total liability to you for any claim connected with a booking is limited to the assistance fee you paid for that booking. Nothing in these terms excludes or limits liability that cannot be excluded or limited under Indian law, including liability for fraud, wilful misconduct or gross negligence.
 

@@ -58,31 +58,28 @@ const sections: LegalSection[] = [
       <>
         <p>
           A CareBuddy provides a <strong className={strong}>convenience layer only</strong> &mdash;
-          practical help with the logistics of a hospital visit. Within that, and subject to the
-          rest of these terms, a CareBuddy may:
+          practical help with the logistics of a hospital visit. Within that, and subject to the rest of these terms, a CareBuddy can:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>stand in queues for registration, billing, the pharmacy and diagnostics;</li>
-          <li>help you find and navigate to the right department, counter or floor;</li>
-          <li>fetch drinking water;</li>
-          <li>fill in forms and documents using the information and papers you give them;</li>
-          <li>collect medicines against a prescription you provide;</li>
+          <li>Stand in the queue for registration, billing, the pharmacy and diagnostics.</li>
+          <li>Help you find your way to the right department, counter or floor.</li>
+          <li>Get you drinking water.</li>
+          <li>Help fill in forms and documents using the information and papers you give them.</li>
+          <li>Pick up medicines against a prescription you provide.</li>
           <li>
-            help get tests done &mdash; by queuing, submitting the request and collecting reports
-            &mdash; while the tests themselves are carried out by the hospital or laboratory; and
+            Help get tests done &mdash; by queuing, submitting the request and collecting reports &mdash; while the tests themselves are carried out by the hospital or laboratory.
           </li>
-          <li>keep your family informed of progress.</li>
+          <li>Keep your family updated on progress.</li>
         </ul>
         <p>
-          The service is limited to the above and to what is shown on your booking. A CareBuddy is
-          not obliged to do anything outside it, and may decline to.
+          The service covers the above and what is shown on your booking. For anything outside it, a CareBuddy may politely decline.
         </p>
       </>
     ),
   },
   {
     id: "what-a-carebuddy-does-not-do",
-    title: "What a CareBuddy does not do",
+    title: "What a CareBuddy cannot help with",
     body: (
       <>
         <p>
@@ -92,39 +89,32 @@ const sections: LegalSection[] = [
           Doctors and healthcare professionals provide clinical care; we assist around it.
         </p>
         <p>
-          To protect the privacy and dignity of the patient and of the CareBuddy, a CareBuddy will{" "}
-          <strong className={strong}>not</strong>:
+          To protect the privacy and dignity of both the patient and the CareBuddy, a CareBuddy is not able to:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            help the patient change or remove clothing, or enter a changing room, washroom or toilet
-            with the patient;
+            Help the patient change clothes, or go into a changing room, washroom or toilet with the patient.
           </li>
           <li>
-            provide personal care of any kind &mdash; bathing, toileting, feeding, dressing or
-            hygiene assistance;
+            Provide personal care such as bathing, toileting, feeding, dressing or hygiene help.
           </li>
           <li>
-            lift, carry, transfer or physically support the patient, or be responsible for holding the
-            patient up or steady;
+            Lift, carry or physically support the patient, or hold the patient steady.
           </li>
           <li>
-            stay in an examination, procedure or treatment room, or enter a ward, ICU or operating
-            area, unless the hospital permits it and it is part of what you booked; or
+            Stay in an examination, procedure or treatment room, or enter a ward, ICU or operating area, unless the hospital permits it and it is part of what you booked.
           </li>
-          <li>sign consent forms or make decisions on the patient&rsquo;s behalf.</li>
+          <li>Sign consent forms or make decisions on the patient&rsquo;s behalf.</li>
         </ul>
         <p>
-          If the patient needs any of this, a family member, the patient&rsquo;s own attendant or
-          hospital staff must provide it.
+          If the patient needs any of this, please arrange for a family member, the patient&rsquo;s own attendant or hospital staff to help.
         </p>
         <p>
           <strong className={strong}>
             In an emergency, contact emergency medical services or go to a hospital
           </strong>{" "}
           &mdash; Samay Care is not an emergency response service. If a patient becomes unwell during
-          a visit, a CareBuddy may alert hospital staff or your emergency contact, but is not a
-          first responder and has no duty to assess, treat or manage the patient&rsquo;s condition.
+          a visit, a CareBuddy may try to alert hospital staff or your emergency contact, but is not a first responder and cannot assess, treat or manage the patient&rsquo;s condition.
         </p>
       </>
     ),
@@ -149,10 +139,8 @@ const sections: LegalSection[] = [
           hospital&rsquo;s responsibility.
         </p>
         <p>
-          If the patient cannot sit, stand or move safely without physical support, you must arrange
-          a family member, attendant or hospital staff for that purpose. Please tell us before you
-          book about any mobility, balance, cognitive or health condition that is relevant. A
-          CareBuddy may decline to guide or move a patient where they believe it is unsafe.
+          If the patient cannot sit, stand or move safely without physical support, please arrange a family member, attendant or hospital staff to help with this. Please tell us before you
+          book about any mobility, balance, cognitive or health condition that is relevant. A CareBuddy may kindly decline to guide or move a patient if it does not feel safe.
         </p>
       </>
     ),
@@ -163,35 +151,26 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          A CareBuddy acts only as your assistant. They do not argue, negotiate or advocate for you
-          or the patient with hospital staff, doctors, security or anyone else.
+          A CareBuddy acts only as your assistant, and does not speak, negotiate or advocate for you or the patient with hospital staff, doctors, security or anyone else.
         </p>
         <p>
-          If the patient, the family or anyone accompanying them argues, quarrels, becomes abusive
-          or aggressive with hospital staff, a doctor, security, other patients or a CareBuddy, or
-          if a dispute of any kind arises with hospital staff or a doctor, for any reason, a
-          CareBuddy may immediately stop, hold their position, and treat the assignment as{" "}
+          If there is an argument or disagreement between the patient, the family or anyone accompanying them and hospital staff, a doctor, security, other patients or a CareBuddy, or the conduct becomes abusive or aggressive, for any reason, a CareBuddy may pause, step back, and treat the assignment as{" "}
           <strong className={strong}>complete at that stage</strong>. Where that happens:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            Samay Care and the CareBuddy are not responsible for the dispute, its cause or its
-            consequences &mdash; including any refusal, delay or change in treatment, loss of queue
-            position, cancelled appointments or additional costs;
+            Samay Care and the CareBuddy cannot take responsibility for the dispute, its cause or its consequences &mdash; including any refusal, delay or change in treatment, loss of queue position, cancelled appointments or additional costs.
           </li>
           <li>
-            the CareBuddy is not required to stay, resume, intervene, mediate or represent anyone,
-            and may leave; and
+            The CareBuddy does not need to stay on, resume, step in, mediate or represent anyone, and may leave.
           </li>
           <li>
-            the assistance fee remains payable for the booking, and the early end is not treated as a
+            The assistance fee remains payable for the booking, and the early end is not treated as a
             failure by Samay Care to deliver the service.
           </li>
         </ul>
         <p>
-          A CareBuddy may also stop at any time if they feel unsafe, are asked to do something
-          unlawful or outside these terms, or if the patient or family does not follow hospital
-          rules or reasonable instructions.
+          A CareBuddy may also step back at any time if they feel unsafe, are asked to do something unlawful or outside these terms, or if hospital rules or reasonable instructions are not followed.
         </p>
       </>
     ),
@@ -220,10 +199,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           <strong className={strong}>Money and personal items.</strong> Please pay hospital and
-          pharmacy charges yourself, directly, wherever possible. Never share card details, PINs,
-          OTPs or passwords with a CareBuddy. Any cash or item you hand to a CareBuddy is at your own
-          risk. Samay Care is not responsible for the loss, theft or damage of belongings, phones,
-          valuables or original documents and reports &mdash; keep them with you.
+          pharmacy charges yourself, directly, wherever possible. Please do not share card details, PINs, OTPs or passwords with a CareBuddy. We suggest keeping cash and valuables with you, as any cash or item handed to a CareBuddy is at your own risk. Samay Care is not responsible for the loss, theft or damage of belongings, phones, valuables or original documents and reports.
         </p>
       </>
     ),
@@ -237,8 +213,7 @@ const sections: LegalSection[] = [
         waiting times, queue positions, doctor availability, appointment slots, admission,
         reports, billing or treatment decisions, and we do not guarantee any particular timing or
         outcome. A CareBuddy may be restricted from entering certain areas, and must follow
-        hospital rules. Hospitals are environments where infections occur; if the patient has a
-        contagious condition, please tell us before the visit.
+        hospital rules. Hospitals can carry a risk of infection; if the patient has a contagious condition, please let us know before the visit.
       </p>
     ),
   },
@@ -338,7 +313,7 @@ const sections: LegalSection[] = [
             If Samay Care or your CareBuddy is unable to deliver the assistance you booked through no
             fault of yours, you are entitled to a full refund of the assistance fee. This does not
             apply where the service ends early, or cannot be delivered, because of a dispute, conduct
-            or safety matter described in these terms,.
+            or safety matter described in these terms.
           </li>
           <li>
             Exceptional circumstances outside the standard policy may be reviewed and approved at
@@ -369,25 +344,22 @@ const sections: LegalSection[] = [
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            have the patient&rsquo;s consent (or their legal representative&rsquo;s) to be assisted
-            and to share their documents and information with a CareBuddy;
+            Have the patient&rsquo;s consent (or their legal representative&rsquo;s) to be assisted and to share their documents and information with a CareBuddy.
           </li>
           <li>
-            make sure a minor, or a patient who is confused, sedated or otherwise unable to look
-            after themselves, is accompanied by a responsible adult family member throughout;
+            Make sure a minor, or a patient who is confused, sedated or otherwise unable to look after themselves, is accompanied by a responsible adult family member throughout.
           </li>
           <li>
-            tell us about any mobility, health or contagious condition that is relevant to the visit;
+            Tell us about any mobility, health or contagious condition that is relevant to the visit.
           </li>
           <li>
-            follow hospital rules and not ask a CareBuddy to do anything unlawful, unsafe or outside
+            Follow hospital rules, and please do not ask a CareBuddy to do anything unlawful, unsafe or outside
             the service described in these terms (for example, to skip a queue improperly or to make
             a payment that is not recorded).
           </li>
         </ul>
         <p>
-          Samay Care may decline or cancel a booking that appears fraudulent, abusive, or outside the
-          scope of a non-clinical assistance service.
+          Samay Care may decline or cancel a booking if the details appear incorrect or misleading, the request is abusive, or it falls outside the scope of a non-clinical assistance service.
         </p>
       </>
     ),
@@ -410,26 +382,21 @@ const sections: LegalSection[] = [
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            a fall, slip or other physical incident involving the patient, as described in Patient
-            safety and mobility above;
+            A fall, slip or other physical incident involving the patient, as described in Patient safety and mobility above.
           </li>
           <li>
-            a dispute between the patient or family and hospital staff, a doctor or anyone else, or
-            the early end of the service as described above;
+            A dispute between the patient or family and hospital staff, a doctor or anyone else, or the early end of the service as described above.
           </li>
           <li>
-            the patient&rsquo;s medical condition, a change in it, or any act or omission of the
-            hospital, laboratory, pharmacy, doctor or other third party;
+            The patient&rsquo;s medical condition, a change in it, or any act or omission of the hospital, laboratory, pharmacy, doctor or other third party.
           </li>
           <li>
-            incorrect, incomplete or outdated information or documents provided by you, or forms
-            completed from them;
+            Incorrect, incomplete or outdated information or documents provided by you, or forms completed from them.
           </li>
-          <li>delays, queues, rescheduling, refusals or outcomes beyond our control;</li>
-          <li>loss, theft or damage of belongings, money or documents; or</li>
+          <li>Delays, queues, rescheduling, refusals or outcomes beyond our control.</li>
+          <li>Loss, theft or damage of belongings, money or documents.</li>
           <li>
-            a CareBuddy declining or being unable to do something outside the service or the privacy
-            boundaries described in these terms.
+            A CareBuddy declining or being unable to do something outside the service or the privacy boundaries described in these terms.
           </li>
         </ul>
         <p>
