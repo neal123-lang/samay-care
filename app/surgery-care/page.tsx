@@ -216,7 +216,7 @@ export default async function SurgeryCarePage() {
   const faqs = buildSurgeryFaqs(catalogue);
   const packages = catalogue?.packages ?? [];
   const gst = gstLabel(catalogue);
-  // One Goodie Kit for every package. The catalogue currently lists gifts on
+  // One Goodie Bag for every package. The catalogue currently lists gifts on
   // the 3-day rows only, so take the union across rows instead of one row.
   const goodies = [...new Map(packages.flatMap((p) => p.gifts).map((g) => [g.code, g])).values()];
 
@@ -400,7 +400,7 @@ export default async function SurgeryCarePage() {
         </Container>
       </section>
 
-      {/* Goodie Kit: shared by every package */}
+      {/* Goodie Bag: shared by every package */}
       {goodies.length > 0 ? (
         <section className="bg-teal-soft py-8 lg:py-10" aria-labelledby="gifts">
           <Container className="lg:w-4/5">
@@ -408,8 +408,8 @@ export default async function SurgeryCarePage() {
               maxWidthClassName="max-w-none lg:w-4/5"
               id="gifts"
               eyebrow={surgeryGiftNotes.heading}
-              title="Your Goodie Kit"
-              subtitle="Every Surgery Care package, 3-day or 5-day, comes with the same Goodie Kit."
+              title="Your Goodie Bag"
+              subtitle="Every Surgery Care package, 3-day or 5-day, comes with the same Goodie Bag."
             />
             <ul className="mt-5 grid gap-4 sm:grid-cols-3">
               {goodies.map((g) => (

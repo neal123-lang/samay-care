@@ -195,9 +195,9 @@ export function buildSurgeryFaqs(catalogue: SurgeryCatalogue | null): SurgeryFaq
         : "No. The listed prices are before GST, which is added at checkout.",
     },
     {
-      question: "What is in the Goodie Kit?",
+      question: "What is in the Goodie Bag?",
       answer:
-        "Every Surgery Care package, 3-day or 5-day, comes with the same complimentary Goodie Kit: a Tea & Coffee Voucher (₹599 face value, not a discount), a Welcome Kit (fruit basket and a book) and a Get Well Soon Kit.",
+        "Every Surgery Care package, 3-day or 5-day, comes with the same complimentary Goodie Bag: a Tea & Coffee Voucher (₹599 face value, not a discount), a Welcome Kit (fruit basket and a book) and a Get Well Soon Kit.",
     },
     {
       question: "Is travel to the hospital included?",
