@@ -113,7 +113,7 @@ export const surgeryWhy = [
 ] as const;
 
 export const surgeryGiftNotes = {
-  heading: "Complimentary with your 3-day package",
+  heading: "Complimentary with every package",
   voucher:
     "₹599 is the voucher’s face value. It is not a discount off the price.",
 };
@@ -197,9 +197,9 @@ export function buildSurgeryFaqs(catalogue: SurgeryCatalogue | null): SurgeryFaq
         : "No. The listed prices are before GST, which is added at checkout.",
     },
     {
-      question: "Are the complimentary gifts included in every package?",
+      question: "What is in the Goodie Kit?",
       answer:
-        "No. The 3-day packages come with a Tea & Coffee Voucher (₹599 face value, not a discount), a Welcome Kit (fruit basket and a book) and a Get Well Soon Kit. The 5-day packages do not include these gifts.",
+        "Every Surgery Care package, 3-day or 5-day, comes with the same complimentary Goodie Kit: a Tea & Coffee Voucher (₹599 face value, not a discount), a Welcome Kit (fruit basket and a book) and a Get Well Soon Kit.",
     },
     {
       question: "Is travel to the hospital included?",
