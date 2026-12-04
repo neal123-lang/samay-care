@@ -18,8 +18,6 @@ import {
 } from "@/lib/surgeryCare";
 import { describeTier, formatGstPercent } from "@/lib/refundPolicy";
 
-export const SURGERY_CITIES = ["Delhi", "Noida", "Gurugram", "Ghaziabad", "Faridabad"] as const;
-
 /** Verbatim sentence from the task — do not reword. */
 export const TRAVEL_SENTENCE =
   "You arrange and pay for travel to and from the hospital — this package does not include a vehicle, an ambulance or a driver.";
@@ -142,7 +140,6 @@ export type SurgeryFaq = { question: string; answer: string };
  * the visible FAQ list and the FAQPage JSON-LD.
  */
 export function buildSurgeryFaqs(catalogue: SurgeryCatalogue | null): SurgeryFaq[] {
-  const cities = "Delhi, Noida, Gurugram, Ghaziabad and Faridabad";
   const gst = catalogue ? formatGstPercent(catalogue.gstBasisPoints) : "GST";
 
   const packageList = catalogue
@@ -210,7 +207,7 @@ export function buildSurgeryFaqs(catalogue: SurgeryCatalogue | null): SurgeryFaq
     },
     {
       question: "Which cities is it available in?",
-      answer: `Premium Surgery Care is available at hospitals across Delhi NCR: ${cities}. No other city is live yet. ${notice}`,
+      answer: `Premium Surgery Care is available at hospitals across Delhi NCR. No other region is live yet. ${notice}`,
     },
     {
       question: "What happens if I cancel?",

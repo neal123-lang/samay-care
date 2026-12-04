@@ -18,7 +18,6 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SurgeryCta } from "@/components/surgery/SurgeryCta";
 import {
   CAREBUDDY_DEFINITION,
-  SURGERY_CITIES,
   TRAVEL_SENTENCE,
   buildSurgeryFaqs,
   cancellationSummary,
@@ -121,7 +120,7 @@ function StructuredData({
       "A CareBuddy stays with the patient at the hospital for 8 or 12 hours a day on 3 or 5 consecutive days, helping with the admission desk, paperwork, follow-ups with billing, insurance/TPA and discharge desks, errands, company and family updates. Non-clinical only.",
     url: `${siteUrl}${PATH}`,
     provider: { "@type": "Organization", name: "Samay Care", url: siteUrl },
-    areaServed: SURGERY_CITIES.map((name) => ({ "@type": "City", name })),
+    areaServed: { "@type": "Place", name: "Delhi NCR" },
     ...(catalogue
       ? {
           hasOfferCatalog: {
@@ -554,9 +553,7 @@ export default async function SurgeryCarePage() {
               Where is it available?
             </h2>
             <p className="mt-3 text-base leading-7 text-text">
-              Premium Surgery Care is available at hospitals across Delhi NCR —{" "}
-              {SURGERY_CITIES.slice(0, -1).join(", ")} and {SURGERY_CITIES.at(-1)}. No other city is
-              live yet.
+              Premium Surgery Care is available at hospitals across Delhi NCR. No other region is live yet.
             </p>
             <p className="mt-3 text-base leading-7 text-text">
               {TRAVEL_SENTENCE}
