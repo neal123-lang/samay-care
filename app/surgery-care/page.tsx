@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,15 +11,14 @@ import {
   XCircle,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SurgeryCta } from "@/components/surgery/SurgeryCta";
 import {
   CAREBUDDY_DEFINITION,
-  TRAVEL_SENTENCE,
   buildSurgeryFaqs,
-  cancellationSummary,
   surgeryGiftNotes,
   surgeryHero,
   surgeryHowItWorks,
@@ -30,7 +28,7 @@ import {
   surgeryProblems,
   surgeryWhy,
 } from "@/data/surgeryCare";
-import { describeTier, formatGstPercent } from "@/lib/refundPolicy";
+import { formatGstPercent } from "@/lib/refundPolicy";
 import {
   SURGERY_PORTAL_URL,
   cheapestPackage,
@@ -182,7 +180,7 @@ function PackageCard({ pkg, gst }: { pkg: SurgeryPackage; gst: string }) {
           size="md"
           className="w-full"
         >
-          Book this package <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Book Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </SurgeryCta>
       </div>
     </Card>
@@ -221,15 +219,6 @@ export default async function SurgeryCarePage() {
   // the 3-day rows only, so take the union across rows instead of one row.
   const goodies = [...new Map(packages.flatMap((p) => p.gifts).map((g) => [g.code, g])).values()];
 
-  const sameTiers =
-    packages.length > 0 &&
-    packages.every(
-      (p) => JSON.stringify(p.cancellationTiers) === JSON.stringify(packages[0].cancellationTiers)
-    );
-  const tiers = sameTiers
-    ? [...packages[0].cancellationTiers].sort((a, b) => b.minMinutesBefore - a.minMinutesBefore)
-    : [];
-
   return (
     <>
       <StructuredData catalogue={catalogue} faqs={faqs} />
@@ -254,13 +243,9 @@ export default async function SurgeryCarePage() {
                 paperwork and follow-ups while you stay with your loved one.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <SurgeryCta
-                  href={SURGERY_PORTAL_URL}
-                  event="surgery_booking_start"
-                  location="hero"
-                >
+                <Button href="#packages" size="lg">
                   View packages
-                </SurgeryCta>
+                </Button>
                 <SurgeryCta
                   href="/contact"
                   event="surgery_contact_click"
@@ -409,7 +394,7 @@ export default async function SurgeryCarePage() {
                 event="surgery_booking_start"
                 location="packages_fallback"
               >
-                See packages and prices
+                Book Now
               </SurgeryCta>
             </div>
           )}
@@ -482,51 +467,6 @@ export default async function SurgeryCarePage() {
         </Container>
       </section>
 
-      {/* Where + refunds */}
-      <section className="py-12 lg:py-16" aria-labelledby="where">
-        <Container className="grid gap-8 lg:grid-cols-2">
-          <div>
-            <h2 id="where" className="text-2xl font-semibold tracking-tight text-navy">
-              Where is it available?
-            </h2>
-            <p className="mt-3 text-base leading-7 text-text">
-              Premium Surgery Care is available at hospitals across Delhi NCR. No other region is live yet.
-            </p>
-            <p className="mt-3 text-base leading-7 text-text">
-              {TRAVEL_SENTENCE}
-            </p>
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-navy">Cancellation and refunds</h2>
-            <p className="mt-3 text-base leading-7 text-text">{cancellationSummary(catalogue)}</p>
-            {tiers.length > 0 ? (
-              <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-white">
-                {tiers.map((tier, i) => (
-                  <li key={i} className="flex justify-between gap-4 px-4 py-3 text-sm">
-                    <span>{describeTier(tiers, i)}</span>
-                    <span className="shrink-0 font-semibold text-navy">
-                      {tier.percent === 100 ? "Full refund" : `${tier.percent}%`}
-                    </span>
-                  </li>
-                ))}
-                <li className="flex justify-between gap-4 px-4 py-3 text-sm">
-                  <span>After the start</span>
-                  <span className="shrink-0 font-semibold text-navy">No refund</span>
-                </li>
-              </ul>
-            ) : null}
-            <p className="mt-3 text-sm leading-6 text-text-muted">
-              “Start” means the start of the first day. Unused days after that are not refunded. See
-              the full{" "}
-              <Link href="/refund-policy" className="font-medium text-teal hover:text-teal-dark">
-                refund and cancellation policy
-              </Link>
-              .
-            </p>
-          </div>
-        </Container>
-      </section>
-
       {/* FAQ */}
       <section className="bg-surface py-12 lg:py-16" aria-labelledby="faq">
         <Container className="max-w-4xl">
@@ -563,7 +503,7 @@ export default async function SurgeryCarePage() {
               location="final_cta"
               variant="inverse"
             >
-              Book Surgery Care
+              Book Now
             </SurgeryCta>
             <SurgeryCta
               href="/contact"
