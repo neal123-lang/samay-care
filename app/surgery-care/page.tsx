@@ -173,20 +173,6 @@ function PackageCard({ pkg, gst }: { pkg: SurgeryPackage; gst: string }) {
         Samay Care assistance fee, before GST ({gst} added at checkout).
       </p>
 
-      {pkg.gifts.length > 0 ? (
-        <div className="mt-4 rounded-xl bg-teal-soft p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-navy">
-            <Gift className="h-4 w-4 text-teal" aria-hidden="true" />
-            {surgeryGiftNotes.heading}
-          </p>
-          <ul className="mt-2 space-y-1 text-sm text-text">
-            {pkg.gifts.map((g) => (
-              <li key={g.code}>{g.label}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
       <div className="mt-auto pt-6">
         <SurgeryCta
           href={surgeryPackageUrl(pkg.key)}
@@ -200,55 +186,6 @@ function PackageCard({ pkg, gst }: { pkg: SurgeryPackage; gst: string }) {
         </SurgeryCta>
       </div>
     </Card>
-  );
-}
-
-function ComparisonTable({ packages }: { packages: SurgeryPackage[] }) {
-  const row = "border-t border-border";
-  const th = "px-4 py-3 text-left text-sm font-semibold text-navy";
-  const td = "px-4 py-3 text-sm text-text";
-  return (
-    <div className="mt-10 hidden overflow-x-auto rounded-2xl border border-border bg-white md:block">
-      <table className="w-full min-w-[40rem] border-collapse">
-        <caption className="sr-only">Premium Surgery Care packages compared</caption>
-        <thead className="bg-teal-soft">
-          <tr>
-            <th scope="col" className={th}>
-              Package
-            </th>
-            <th scope="col" className={th}>
-              Days
-            </th>
-            <th scope="col" className={th}>
-              Hours a day
-            </th>
-            <th scope="col" className={th}>
-              Total hours
-            </th>
-            <th scope="col" className={th}>
-              Price (+ GST)
-            </th>
-            <th scope="col" className={th}>
-              Gifts
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {packages.map((p) => (
-            <tr key={p.key} className={row}>
-              <th scope="row" className={`${td} text-left font-semibold text-navy`}>
-                {p.name}
-              </th>
-              <td className={td}>{p.days}</td>
-              <td className={td}>{p.hoursPerDay}</td>
-              <td className={td}>{p.totalHours}</td>
-              <td className={`${td} font-semibold`}>{formatPrice(p.basePrice, p.currency)}</td>
-              <td className={td}>{p.gifts.length > 0 ? "Yes" : "None"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 
@@ -280,8 +217,9 @@ export default async function SurgeryCarePage() {
   const faqs = buildSurgeryFaqs(catalogue);
   const packages = catalogue?.packages ?? [];
   const gst = gstLabel(catalogue);
-  const hasGifts = packages.some((p) => p.gifts.length > 0);
-  const giftPackage = packages.find((p) => p.gifts.length > 0);
+  // One Goodie Kit for every package. The catalogue currently lists gifts on
+  // the 3-day rows only, so take the union across rows instead of one row.
+  const goodies = [...new Map(packages.flatMap((p) => p.gifts).map((g) => [g.code, g])).values()];
 
   const sameTiers =
     packages.length > 0 &&
@@ -300,7 +238,7 @@ export default async function SurgeryCarePage() {
       <section className="bg-teal-soft py-10 lg:py-16">
         <Container>
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Premium Surgery Care" }]} />
-          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-teal">
                 {surgeryHero.eyebrow} · {surgeryHero.positioning}
@@ -333,13 +271,13 @@ export default async function SurgeryCarePage() {
                 </SurgeryCta>
               </div>
             </div>
-            <div className="relative mx-auto aspect-[941/1221] w-full max-w-sm overflow-hidden rounded-3xl lg:mx-0 lg:max-w-md lg:justify-self-end">
+            <div className="relative aspect-[1672/941] w-full overflow-hidden rounded-3xl">
               <Image
-                src="/images/hero-carebuddy.jpg"
-                alt="A Samay Care CareBuddy walking alongside a patient in a hospital corridor"
+                src="/images/technology-wheelchair.jpg"
+                alt="A Samay Care CareBuddy chatting with a patient seated in a wheelchair in a bright hospital corridor"
                 fill
                 priority
-                sizes="(min-width: 1024px) 35vw, 90vw"
+                sizes="(min-width: 1024px) 52vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -459,7 +397,6 @@ export default async function SurgeryCarePage() {
                   <PackageCard key={p.key} pkg={p} gst={gst} />
                 ))}
               </div>
-              <ComparisonTable packages={packages} />
               <p className="mt-4 text-sm text-text-muted">
                 {noticeHours(cheapestPackage(packages).minLeadMinutes)} hours’ notice is needed to
                 book. Available at hospitals across Delhi NCR.
@@ -479,29 +416,29 @@ export default async function SurgeryCarePage() {
         </Container>
       </section>
 
-      {/* Gifts: 3-day packages only, and only if the catalogue says so */}
-      {hasGifts && giftPackage ? (
+      {/* Goodie Kit: shared by every package */}
+      {goodies.length > 0 ? (
         <section className="bg-teal-soft py-12 lg:py-16" aria-labelledby="gifts">
-          <Container>
+          <Container className="max-w-3xl">
             <SectionHeading
               id="gifts"
               eyebrow={surgeryGiftNotes.heading}
-              title="A little extra along the journey"
-              subtitle="Included with the 3-day packages only. The 5-day packages do not include these gifts."
+              title="Your Goodie Kit"
+              subtitle="Every Surgery Care package, 3-day or 5-day, comes with the same Goodie Kit."
             />
-            <ul className="mx-auto mt-8 grid max-w-4xl gap-4 sm:grid-cols-3">
-              {giftPackage.gifts.map((g) => (
-                <li key={g.code}>
-                  <Card className="flex h-full items-start gap-3 p-5">
+            <Card className="mt-8 p-6">
+              <ul className="space-y-3">
+                {goodies.map((g) => (
+                  <li key={g.code} className="flex items-start gap-3 text-base leading-6 text-navy">
                     <Gift className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
-                    <span className="text-sm font-medium leading-6 text-navy">{g.label}</span>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-            <p className="mx-auto mt-4 max-w-4xl text-sm text-text-muted">
-              {surgeryGiftNotes.voucher}
-            </p>
+                    <span className="font-medium">{g.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 border-t border-border pt-4 text-sm text-text-muted">
+                {surgeryGiftNotes.voucher}
+              </p>
+            </Card>
           </Container>
         </section>
       ) : null}
