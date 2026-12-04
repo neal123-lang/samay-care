@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/cities",
     "/guides",
+    "/surgery-care",
     ...servicePages.map((s) => `/services/${s.slug}`),
     ...locationPages.map((l) => `/locations/${l.slug}`),
   ];

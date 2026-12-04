@@ -107,6 +107,14 @@ export default async function ServicePage({
           <CityAwareCta location="service_page" notLiveLabel="Request This Assistance" />
         </div>
 
+        <p className="mt-8 text-sm leading-6 text-text-muted">
+          Planning a hospital stay or surgery?{" "}
+          <Link href="/surgery-care" className="font-medium text-teal hover:text-teal-dark">
+            See Premium Surgery Care
+          </Link>{" "}
+          &mdash; a CareBuddy stays with the patient for 8 or 12 hours a day on 3 or 5 days.
+        </p>
+
         <div className="mt-12 border-t border-border pt-8">
           <h2 className="text-lg font-semibold text-navy">Other CareBuddy services</h2>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">

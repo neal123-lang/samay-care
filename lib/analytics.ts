@@ -34,7 +34,10 @@ export type AnalyticsEvent =
   | "poll_form_abandon"
   | "poll_submit"
   | "poll_submit_success"
-  | "poll_submit_error";
+  | "poll_submit_error"
+  | "surgery_package_select"
+  | "surgery_booking_start"
+  | "surgery_contact_click";
 
 export type AnalyticsPayload = Record<string, string | number | boolean | undefined>;
 
