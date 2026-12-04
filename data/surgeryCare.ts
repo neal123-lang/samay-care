@@ -80,8 +80,8 @@ export const surgeryHowItWorks = [
     text: "Pick 3 or 5 days, and 8 or 12 hours a day.",
   },
   {
-    title: "Book on the portal",
-    text: "Booking and payment happen on care.samaycare.com. GST is added at checkout.",
+    title: "Sign in and book on the portal",
+    text: "Booking and payment happen on care.samaycare.com, where you sign in first. GST is added at checkout.",
   },
   {
     title: "Your CareBuddy stays with the patient",
