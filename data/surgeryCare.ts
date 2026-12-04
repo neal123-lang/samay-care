@@ -114,8 +114,6 @@ export const surgeryWhy = [
 
 export const surgeryGiftNotes = {
   heading: "Complimentary with every package",
-  voucher:
-    "₹599 is the voucher’s face value. It is not a discount off the price.",
 };
 
 /** "More than 1 day before: full refund; …" built from the API's tiers. */
