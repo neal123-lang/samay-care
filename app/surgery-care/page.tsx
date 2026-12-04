@@ -3,7 +3,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
-  Gift,
+  ChevronDown,
   HeartHandshake,
   ListChecks,
   MapPin,
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { GoodieIllustration } from "@/components/surgery/GoodieIllustration";
 import { SurgeryCta } from "@/components/surgery/SurgeryCta";
 import {
   CAREBUDDY_DEFINITION,
@@ -227,12 +228,12 @@ export default async function SurgeryCarePage() {
       <section className="bg-teal-soft py-10 lg:py-16">
         <Container>
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Premium Surgery Care" }]} />
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-teal">
                 {surgeryHero.eyebrow} · {surgeryHero.positioning}
               </p>
-              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl lg:text-5xl">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl lg:text-[44px] lg:leading-[1.1]">
                 {surgeryHero.h1}
               </h1>
               <p className="mt-4 text-lg font-medium text-teal-dark">{surgeryHero.tagline}</p>
@@ -272,7 +273,7 @@ export default async function SurgeryCarePage() {
 
       {/* Answer-first definition */}
       <section className="py-12 lg:py-16" aria-labelledby="what-is">
-        <Container className="max-w-4xl">
+        <Container className="lg:w-4/5">
           <h2 id="what-is" className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
             What is Premium Surgery Care?
           </h2>
@@ -296,11 +297,12 @@ export default async function SurgeryCarePage() {
       <section className="bg-surface py-12 lg:py-16" aria-labelledby="problem">
         <Container>
           <SectionHeading
+            maxWidthClassName="max-w-none lg:w-4/5"
             id="problem"
             title="A hospital stay involves more than the surgery."
             subtitle="Support for the practical side of the stay, when family members cannot be everywhere at once."
           />
-          <ul className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
+          <ul className="mx-auto mt-8 grid w-full gap-3 sm:grid-cols-2 lg:w-4/5">
             {surgeryProblems.map((p) => (
               <li
                 key={p}
@@ -318,6 +320,7 @@ export default async function SurgeryCarePage() {
       <section className="py-12 lg:py-16" aria-labelledby="journey">
         <Container>
           <SectionHeading
+            maxWidthClassName="max-w-none lg:w-4/5"
             id="journey"
             eyebrow={surgeryHero.positioning}
             title="Support across your hospital journey"
@@ -349,7 +352,7 @@ export default async function SurgeryCarePage() {
       {/* Included / not included */}
       <section className="bg-surface py-12 lg:py-16" aria-labelledby="scope">
         <Container>
-          <SectionHeading id="scope" title="What is included, and what is not" />
+          <SectionHeading maxWidthClassName="max-w-none lg:w-4/5" id="scope" title="What is included, and what is not" />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <Card className="p-6">
               <h3 className="text-lg font-semibold text-navy">Included</h3>
@@ -367,12 +370,15 @@ export default async function SurgeryCarePage() {
       <section id="packages" className="py-12 lg:py-16" aria-labelledby="packages-heading">
         <Container>
           <SectionHeading
+            maxWidthClassName="max-w-none lg:w-4/5"
             id="packages-heading"
             title="Choose the support that fits your needs"
             subtitle={
-              catalogue
-                ? `Prices are before GST (${gst}, added at checkout). The price is the Samay Care assistance fee only; hospital charges are paid to the hospital directly.`
-                : "The current packages and prices are shown on the booking page. Prices are before GST."
+              <span className="block text-balance">
+                {catalogue
+                  ? `Prices are before GST (${gst}, added at checkout). The price is the Samay Care assistance fee only; hospital charges are paid to the hospital directly.`
+                  : "The current packages and prices are shown on the booking page. Prices are before GST."}
+              </span>
             }
           />
           {packages.length > 0 ? (
@@ -404,26 +410,25 @@ export default async function SurgeryCarePage() {
       {/* Goodie Kit: shared by every package */}
       {goodies.length > 0 ? (
         <section className="bg-teal-soft py-12 lg:py-16" aria-labelledby="gifts">
-          <Container className="max-w-3xl">
+          <Container className="lg:w-4/5">
             <SectionHeading
+              maxWidthClassName="max-w-none lg:w-4/5"
               id="gifts"
               eyebrow={surgeryGiftNotes.heading}
               title="Your Goodie Kit"
               subtitle="Every Surgery Care package, 3-day or 5-day, comes with the same Goodie Kit."
             />
-            <Card className="mt-8 p-6">
-              <ul className="space-y-3">
-                {goodies.map((g) => (
-                  <li key={g.code} className="flex items-start gap-3 text-base leading-6 text-navy">
-                    <Gift className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
-                    <span className="font-medium">{g.label}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 border-t border-border pt-4 text-sm text-text-muted">
-                {surgeryGiftNotes.voucher}
-              </p>
-            </Card>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+              {goodies.map((g) => (
+                <li key={g.code}>
+                  <Card className="flex h-full flex-col items-center p-5 text-center">
+                    <GoodieIllustration code={g.code} />
+                    <p className="mt-3 text-base font-semibold leading-6 text-navy">{g.label}</p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-center text-sm text-text-muted">{surgeryGiftNotes.voucher}</p>
           </Container>
         </section>
       ) : null}
@@ -431,7 +436,7 @@ export default async function SurgeryCarePage() {
       {/* Why */}
       <section className="py-12 lg:py-16" aria-labelledby="why">
         <Container>
-          <SectionHeading id="why" title="Why Samay Care" />
+          <SectionHeading maxWidthClassName="max-w-none lg:w-4/5" id="why" title="Why Samay Care" />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {surgeryWhy.map((w, i) => {
               const Icon = [Users, ListChecks, HeartHandshake, MapPin][i];
@@ -451,6 +456,7 @@ export default async function SurgeryCarePage() {
       <section className="bg-surface py-12 lg:py-16" aria-labelledby="how">
         <Container>
           <SectionHeading
+            maxWidthClassName="max-w-none lg:w-4/5"
             id="how"
             title="How booking works"
             subtitle="The website tells you about the service; all booking and payment happen on the Samay Care booking portal."
@@ -469,18 +475,19 @@ export default async function SurgeryCarePage() {
 
       {/* FAQ */}
       <section className="bg-surface py-12 lg:py-16" aria-labelledby="faq">
-        <Container className="max-w-4xl">
-          <SectionHeading id="faq" title="Frequently asked questions" />
+        <Container className="lg:w-4/5">
+          <SectionHeading maxWidthClassName="max-w-none lg:w-4/5" id="faq" title="Frequently asked questions" />
           <div className="mt-8 space-y-3">
             {faqs.map((f) => (
-              <details
-                key={f.question}
-                className="group rounded-2xl border border-border bg-white p-5"
-              >
-                <summary className="cursor-pointer list-none text-base font-semibold text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded">
+              <details key={f.question} className="group rounded-2xl border border-border bg-white">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-base font-semibold text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal">
                   {f.question}
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-teal transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
                 </summary>
-                <p className="mt-3 text-sm leading-6 text-text">{f.answer}</p>
+                <p className="px-5 pb-5 text-sm leading-6 text-text">{f.answer}</p>
               </details>
             ))}
           </div>
@@ -490,7 +497,7 @@ export default async function SurgeryCarePage() {
       {/* Final CTA */}
       <section className="bg-teal-dark py-14 lg:py-16">
         <Container className="text-center">
-          <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mx-auto max-w-none text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:w-4/5">
             Your Surgery Journey, Supported at Every Step.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-white/80">
