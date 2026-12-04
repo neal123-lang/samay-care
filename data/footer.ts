@@ -17,6 +17,7 @@ export const footerColumns = [
     links: [
       { label: "Hospital Companion", href: "/services/hospital-companion" },
       { label: "Patient Companion", href: "/services/patient-companion" },
+      { label: "Premium Surgery Care", href: "/surgery-care" },
       { label: "OPD Assistance", href: "/services/opd-assistance" },
       { label: "Hospital Navigation", href: "/services/hospital-navigation" },
       { label: "Delhi NCR", href: "/locations/delhi-ncr" },

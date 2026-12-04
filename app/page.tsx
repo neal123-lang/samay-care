@@ -5,6 +5,7 @@ import { MeetCareBuddy } from "@/components/home/MeetCareBuddy";
 import { OpdJourney } from "@/components/home/OpdJourney";
 import { BookingModes } from "@/components/home/BookingModes";
 import { CareBuddyServices } from "@/components/home/CareBuddyServices";
+import { SurgeryCareHighlight } from "@/components/home/SurgeryCareHighlight";
 import { FamilyConnection } from "@/components/home/FamilyConnection";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { TechnologySection } from "@/components/home/TechnologySection";
@@ -26,6 +27,7 @@ export default function Home() {
       <OpdJourney />
       <BookingModes />
       <CareBuddyServices />
+      <SurgeryCareHighlight />
       <FamilyConnection />
       <HowItWorks />
       <TechnologySection />

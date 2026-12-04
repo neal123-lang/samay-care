@@ -130,6 +130,22 @@ export default async function RefundPolicyPage() {
       ),
     },
     {
+      id: "surgery-care-packages",
+      title: "Surgery Care packages",
+      body: (
+        <p>
+          For a multi-day{" "}
+          <Link href="/surgery-care" className={legalLinkClass}>
+            Premium Surgery Care
+          </Link>{" "}
+          package, the notice is measured against the start of the{" "}
+          <strong className={strong}>first day</strong>. Once that day has started, nothing is
+          refunded, and days you do not use after that are not refunded either. The tiers for each
+          package are listed above.
+        </p>
+      ),
+    },
+    {
       id: "when-it-is-not-your-fault",
       title: "When it is not your fault",
       body: (
