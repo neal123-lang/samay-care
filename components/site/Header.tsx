@@ -45,7 +45,9 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap text-sm font-medium text-text hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded"
+              className={`whitespace-nowrap text-sm font-medium text-text hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded ${
+                "wideOnly" in link ? "hidden min-[1400px]:inline" : ""
+              }`}
             >
               {link.label}
             </Link>

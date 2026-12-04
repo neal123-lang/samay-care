@@ -208,7 +208,7 @@ function ComparisonTable({ packages }: { packages: SurgeryPackage[] }) {
   const th = "px-4 py-3 text-left text-sm font-semibold text-navy";
   const td = "px-4 py-3 text-sm text-text";
   return (
-    <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-white">
+    <div className="mt-10 hidden overflow-x-auto rounded-2xl border border-border bg-white md:block">
       <table className="w-full min-w-[40rem] border-collapse">
         <caption className="sr-only">Premium Surgery Care packages compared</caption>
         <thead className="bg-teal-soft">
@@ -236,7 +236,7 @@ function ComparisonTable({ packages }: { packages: SurgeryPackage[] }) {
         <tbody>
           {packages.map((p) => (
             <tr key={p.key} className={row}>
-              <th scope="row" className={`${td} font-semibold text-navy`}>
+              <th scope="row" className={`${td} text-left font-semibold text-navy`}>
                 {p.name}
               </th>
               <td className={td}>{p.days}</td>
@@ -333,7 +333,7 @@ export default async function SurgeryCarePage() {
                 </SurgeryCta>
               </div>
             </div>
-            <div className="relative mx-auto aspect-[941/1221] w-full max-w-sm overflow-hidden rounded-3xl lg:max-w-none">
+            <div className="relative mx-auto aspect-[941/1221] w-full max-w-sm overflow-hidden rounded-3xl lg:mx-0 lg:max-w-md lg:justify-self-end">
               <Image
                 src="/images/hero-carebuddy.jpg"
                 alt="A Samay Care CareBuddy walking alongside a patient in a hospital corridor"
