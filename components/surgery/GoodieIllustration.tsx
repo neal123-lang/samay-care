@@ -1,7 +1,7 @@
 import { Gift } from "lucide-react";
 
 /**
- * Small original illustrations for the Goodie Kit items, drawn in the Samay
+ * Small original illustrations for the Goodie Bag items, drawn in the Samay
  * Care palette. They are decorative (aria-hidden): the item name beside each
  * one carries the meaning. Keyed by the catalogue's gift `code`; an unknown
  * code falls back to a plain gift icon so a new catalogue item never breaks.
