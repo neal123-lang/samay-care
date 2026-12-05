@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import { GoogleAnalyticsPageview } from "@/components/site/GoogleAnalyticsPageview";
+import { WhatsAppWidget } from "@/components/site/WhatsAppWidget";
 import { CityProvider } from "@/components/site/CityContext";
 import "./globals.css";
 
@@ -136,6 +137,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <WhatsAppWidget />
         </CityProvider>
       </body>
     </html>

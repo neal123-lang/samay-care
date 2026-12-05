@@ -37,7 +37,9 @@ export type AnalyticsEvent =
   | "poll_submit_error"
   | "surgery_package_select"
   | "surgery_booking_start"
-  | "surgery_contact_click";
+  | "surgery_contact_click"
+  | "whatsapp_widget_open"
+  | "whatsapp_chat_start";
 
 export type AnalyticsPayload = Record<string, string | number | boolean | undefined>;
 
