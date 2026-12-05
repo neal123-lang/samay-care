@@ -228,12 +228,12 @@ export default async function SurgeryCarePage() {
       <section className="bg-teal-soft py-6 lg:py-8">
         <Container>
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Premium Surgery Care" }]} />
-          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-2 xl:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-[0.8fr_1.2fr] xl:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-teal">
                 {surgeryHero.eyebrow} · {surgeryHero.positioning}
               </p>
-              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl lg:text-[44px] lg:leading-[1.1]">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl lg:text-[34px] xl:text-[44px] lg:leading-[1.1]">
                 {surgeryHero.h1}
               </h1>
               <p className="mt-4 text-lg font-medium text-teal-dark">{surgeryHero.tagline}</p>
