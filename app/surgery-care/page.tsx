@@ -228,7 +228,7 @@ export default async function SurgeryCarePage() {
       <section className="bg-teal-soft py-6 lg:py-8">
         <Container>
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Premium Surgery Care" }]} />
-          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-[1.3fr_1fr]">
+          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-2 xl:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-teal">
                 {surgeryHero.eyebrow} · {surgeryHero.positioning}
@@ -237,7 +237,7 @@ export default async function SurgeryCarePage() {
                 {surgeryHero.h1}
               </h1>
               <p className="mt-4 text-lg font-medium text-teal-dark">{surgeryHero.tagline}</p>
-              <p className="mt-4 max-w-xl text-base leading-7 text-text-muted">
+              <p className="mt-4 text-base leading-7 text-text-muted">
                 Premium Surgery Care is hospital assistance for patients and families facing a
                 planned surgery in Delhi NCR. A Samay Care CareBuddy stays with the patient at the
                 hospital for 8 or 12 hours a day, on 3 or 5 days, handling the admission desk,
@@ -263,7 +263,7 @@ export default async function SurgeryCarePage() {
                 alt="Samay Care CareBuddy assisting an Indian patient and family member during their hospital stay."
                 fill
                 priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
+                sizes="(min-width: 1024px) 55vw, 100vw"
                 className="object-cover"
               />
             </div>
