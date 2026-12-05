@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { HeroIllustration } from "@/components/surgery/HeroIllustration";
+import Image from "next/image";
 import { GoodieIllustration } from "@/components/surgery/GoodieIllustration";
 import { SurgeryCta } from "@/components/surgery/SurgeryCta";
 import {
@@ -257,8 +257,15 @@ export default async function SurgeryCarePage() {
                 </SurgeryCta>
               </div>
             </div>
-            <div className="aspect-[16/9] w-full overflow-hidden rounded-3xl">
-              <HeroIllustration label="Illustration: a CareBuddy, a family member and a patient in a wheelchair together in a bright hospital corridor" />
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl">
+              <Image
+                src="/images/surgery-care-hero.webp"
+                alt="Samay Care CareBuddy assisting an Indian patient and family member during their hospital stay."
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </Container>
