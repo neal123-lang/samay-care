@@ -1,0 +1,4 @@
+Contact: mailto:hello@samaycare.com
+Expires: 2027-12-08T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://samaycare.com/.well-known/security.txt
