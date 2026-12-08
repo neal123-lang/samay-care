@@ -1,16 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://samaycare.com";
-
+import { site } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      // API routes are not pages; keep them out of the index.
-      disallow: ["/api/"],
-    },
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
-  };
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/_next/"] }, sitemap: `${site.url}/sitemap.xml`, host: site.url };
 }
