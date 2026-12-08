@@ -27,6 +27,7 @@ const mimeTypes = {
   ".js": "application/javascript",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 app.prepare().then(() => {
