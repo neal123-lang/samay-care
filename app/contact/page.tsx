@@ -11,19 +11,19 @@ const socialImage = {
 };
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: { absolute: "Contact Samay Care | Hospital Companion Support in Delhi NCR" },
   description: "Contact Samay Care — call +91-7065000703, email hello@samaycare.com or send us a message about hospital companion support in Delhi NCR.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     url: "/contact",
-    title: "Contact Us",
+    title: "Contact Samay Care | Hospital Companion Support in Delhi NCR",
     description: "Contact Samay Care — call +91-7065000703, email hello@samaycare.com or send us a message about hospital companion support in Delhi NCR.",
     images: [{ ...socialImage, width: 1536, height: 1024 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us",
+    title: "Contact Samay Care | Hospital Companion Support in Delhi NCR",
     description: "Contact Samay Care — call +91-7065000703, email hello@samaycare.com or send us a message about hospital companion support in Delhi NCR.",
     images: [socialImage],
   },
