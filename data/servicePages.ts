@@ -50,6 +50,7 @@ export const servicePages: ServicePageConfig[] = [
       "hospital companion",
       "patient attendant",
       "hospital visit support",
+      "hospital patient companion",
     ],
     intro:
       "Not every patient has someone free to sit through a hospital visit with them. A Samay Care CareBuddy provides practical, non-clinical companionship — accompanying the patient, helping them get where they need to go, and making sure the visit doesn't feel like it has to be managed alone.",
