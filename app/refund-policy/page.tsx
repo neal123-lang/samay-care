@@ -242,12 +242,243 @@ export default async function RefundPolicyPage() {
     },
   ];
 
+  
   return (
-    <LegalDocument
-      title="Refund & Cancellation Policy"
-      breadcrumb="Refund & Cancellation Policy"
-      updated="These terms apply to the Samay Care assistance fee."
-      sections={sections}
-    />
+    <main className="min-h-screen bg-[#f7faf9]">
+      {/* Premium hero */}
+      <section className="relative isolate overflow-hidden bg-[#082747]">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -right-24 -top-32 h-[430px] w-[430px] rounded-full bg-[#079f9d]/15 blur-[110px]" />
+          <div className="absolute -bottom-48 -left-20 h-[380px] w-[380px] rounded-full bg-white/[0.06] blur-[100px]" />
+          <div className="absolute inset-0 opacity-[0.055] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:64px_64px]" />
+        </div>
+
+        <div className="mx-auto max-w-[1380px] px-6 pb-20 pt-12 sm:px-8 lg:px-12 lg:pb-28 lg:pt-16">
+          {/* <div className="mb-12">
+            <Breadcrumbs />
+          </div> */}
+
+          <div className="max-w-3xl">
+            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#72d3ca]" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
+                Clear terms. Fair decisions.
+              </span>
+            </div>
+
+            <h1 className="text-5xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl lg:text-7xl">
+              Clarity when
+              <span className="block text-[#72d3ca]">plans change.</span>
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
+              Understand how cancellations and refunds work at Samay Care,
+              what your booking covers, and what happens if a service
+              cannot go ahead.
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/15 pt-7">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                  Policy
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-white/90">
+                  Refund & Cancellation
+                </p>
+              </div>
+
+              <div className="hidden h-9 w-px bg-white/15 sm:block" />
+
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                  Applies to
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-white/90">
+                  Samay Care assistance fee
+                </p>
+              </div>
+
+              <div className="hidden h-9 w-px bg-white/15 sm:block" />
+
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                  Refund support
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-white/90">
+                  Human-reviewed
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-[#079f9d] to-transparent opacity-80" />
+      </section>
+
+      {/* Main policy content */}
+      <section className="mx-auto max-w-[1380px] px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-20">
+          {/* Sidebar */}
+          <aside className="h-fit lg:sticky lg:top-28">
+            <div className="rounded-2xl border border-[#e2ebe9] bg-white p-6 shadow-[0_12px_40px_rgba(8,39,71,0.04)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#079f9d]">
+                Policy overview
+              </p>
+
+              <p className="mt-2 text-lg font-semibold tracking-tight text-[#082747]">
+                Refund guide
+              </p>
+
+              <nav className="mt-6 space-y-1">
+                {sections.map((section, index) => (
+                  <a
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="group flex items-start gap-3 rounded-lg px-2.5 py-2.5 text-sm text-[#637482] transition hover:bg-[#eaf5f3] hover:text-[#082747]"
+                  >
+                    <span className="mt-0.5 w-5 shrink-0 text-[10px] font-semibold tabular-nums text-[#079f9d]/70">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="leading-5">{section.title}</span>
+                  </a>
+                ))}
+              </nav>
+
+              <div className="mt-6 border-t border-[#e8efed] pt-5">
+                <p className="text-xs leading-6 text-[#74838d]">
+                  Need help with a cancellation or refund?
+                </p>
+
+                <Link
+                  href="/contact"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#078f8d] transition hover:gap-3"
+                >
+                  Contact our team
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main document */}
+          <div className="min-w-0">
+            {/* Refund principles */}
+            <div className="mb-10 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#dcece8] bg-[#eaf5f3] p-6 sm:p-7">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#079f9d] shadow-sm">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+                <h2 className="mt-5 text-lg font-semibold tracking-tight text-[#082747]">
+                  What you pay us
+                </h2>
+                <p className="mt-2 text-sm leading-7 text-[#526a77]">
+                  Refund terms apply to the Samay Care assistance fee,
+                  including applicable GST.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#e5ecea] bg-white p-6 shadow-[0_8px_30px_rgba(8,39,71,0.025)] sm:p-7">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf5f3] text-[#079f9d]">
+                  <AlertCircle className="h-5 w-5" />
+                </div>
+                <h2 className="mt-5 text-lg font-semibold tracking-tight text-[#082747]">
+                  Hospital charges
+                </h2>
+                <p className="mt-2 text-sm leading-7 text-[#637482]">
+                  Hospital fees, tests and medicines are paid directly
+                  to the hospital and follow its own refund rules.
+                </p>
+              </div>
+            </div>
+
+            {/* Dynamic cancellation tiers and policy sections */}
+            <div className="space-y-5">
+              {sections.map((section, index) => (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className="scroll-mt-28 rounded-2xl border border-[#e5ecea] bg-white p-6 shadow-[0_8px_30px_rgba(8,39,71,0.025)] transition-shadow duration-300 hover:shadow-[0_14px_40px_rgba(8,39,71,0.055)] sm:p-9"
+                >
+                  <div className="mb-6 flex items-center gap-4">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf5f3] text-xs font-bold tabular-nums text-[#079f9d]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <h2 className="text-xl font-semibold tracking-tight text-[#082747] sm:text-2xl">
+                      {section.title}
+                    </h2>
+                  </div>
+
+                  <div className="space-y-5 text-[14px] leading-[1.95] text-[#536675] sm:text-[15px] [&_a]:font-semibold [&_a]:text-[#078f8d] [&_a]:underline [&_a]:decoration-[#079f9d]/30 [&_a]:underline-offset-4 [&_a:hover]:decoration-[#079f8d] [&_p+p]:mt-4 [&_strong]:font-semibold [&_strong]:text-[#203244] [&_ul]:my-4 [&_ul]:space-y-3 [&_ul]:pl-5 [&_ol]:my-4 [&_ol]:space-y-3 [&_ol]:pl-5 [&_li]:pl-1 [&_li::marker]:text-[#079f8d]">
+                    {section.body}
+                  </div>
+                </section>
+              ))}
+            </div>
+
+            {/* Support CTA */}
+            <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#082747] p-7 sm:p-10">
+              <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#079f9d]/15 blur-[70px]" />
+
+              <div className="relative flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
+                <div className="max-w-xl">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#72d3ca]">
+                    Personal assistance
+                  </p>
+
+                  <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    Need help with your booking?
+                  </h2>
+
+                  <p className="mt-3 text-sm leading-7 text-white/60">
+                    Our team can help you understand your cancellation,
+                    refund status or booking-related questions.
+                  </p>
+
+                  <a
+                    href="mailto:hello@samaycare.com"
+                    className="mt-4 inline-block text-sm font-medium text-[#72d3ca] transition hover:text-white"
+                  >
+                    hello@samaycare.com
+                  </a>
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#079f9d] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#078b89]"
+                >
+                  Contact Samay Care
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Related policies */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e5ecea] bg-white px-6 py-5">
+              <p className="text-sm text-[#637482]">
+                For more information about your data and bookings:
+              </p>
+
+              <div className="flex flex-wrap gap-5 text-sm font-semibold">
+                <Link
+                  href="/terms"
+                  className="text-[#078f8d] transition hover:text-[#082747]"
+                >
+                  Terms & Conditions
+                </Link>
+
+                <Link
+                  href="/privacy"
+                  className="text-[#078f8d] transition hover:text-[#082747]"
+                >
+                  Privacy Policy
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
+
 }

@@ -37,7 +37,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           placeholder={hideLabel ? label : rest.placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={[hintId, errorId].filter(Boolean).join(" ") || undefined}
-          className={`w-full rounded-xl border bg-white px-4 py-3 text-base text-navy placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
+          className={`w-full rounded-xl border border-gray-200 bg-[#fbfcfb] px-4 py-3 text-base text-navy placeholder:text-text-muted focus-visible:shadow-none focus-visible:outline-none focus:border-[#079f9d] focus-visible:ring-teal ${
             Icon ? "pl-10" : ""
           } ${error ? "border-red-400" : "border-border"} ${className}`}
           {...rest}
