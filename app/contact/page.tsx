@@ -86,7 +86,7 @@ export default function ContactPage() {
           className="pointer-events-none absolute -bottom-48 left-[38%] h-[430px] w-[430px] rounded-full bg-[#079f9d]/10 blur-[100px]"
         />
 
-        <Container className="relative max-w-[1440px] px-6 pb-20 pt-8 md:px-12 md:pb-28 lg:px-16 lg:pt-10">
+        <Container className="relative max-w-[1480px] px-6 pb-20 pt-8 md:px-12 md:pb-28 lg:px-16 lg:pt-10">
           {/* <div className="text-white/55 [&_a]:text-white/65 [&_a:hover]:text-white [&_span]:text-white/85">
             <Breadcrumbs
               items={[

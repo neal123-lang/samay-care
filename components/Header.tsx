@@ -51,35 +51,11 @@ export default function Header() {
   };
 
   const regularNavigation = navigation.filter(
-    (item) => item.label.toLowerCase() !== "services",
+    (item) => item.label.toLowerCase() !== "services"
   );
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/95 backdrop-blur-2xl">
-
-     {/* TOP ANNOUNCEMENT STRIP */}
-<div className="hidden border-b border-white/10 bg-[#082747] lg:block">
-  <div className="mx-auto flex max-w-[1480px] items-center justify-between px-8 py-2 lg:px-14">
-    <p className="text-[9px] font-medium tracking-[0.13em] text-white/75">
-      BETTER HOSPITAL EXPERIENCES BEGIN WITH THE RIGHT SUPPORT.
-    </p>
-
-    <div className="flex items-center gap-6">
-      <span className="flex items-center gap-2 text-[9px] font-semibold tracking-[0.13em] text-white/80">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#70d2c5]" />
-        CURRENTLY SERVING DELHI NCR
-      </span>
-
-      <a
-        href={`tel:${site.phoneLink}`}
-        className="flex items-center gap-2 text-[10px] font-semibold tracking-wide text-white/85 transition hover:text-[#70d2c5]"
-      >
-        <Phone size={12} />
-        {site.phone}
-      </a>
-    </div>
-  </div>
-</div>
 
       {/* MAIN NAVIGATION */}
       <div className="mx-auto flex max-w-[1480px] items-center justify-between px-5 py-4 md:px-10 lg:px-14 lg:py-5">
@@ -205,6 +181,7 @@ export default function Header() {
                     />
                   </Link>
                 </div>
+
               </div>
             </div>
           </div>
@@ -223,6 +200,7 @@ export default function Header() {
 
         {/* DESKTOP ACTIONS */}
         <div className="hidden items-center gap-6 xl:flex">
+
           <a
             href={`tel:${site.phoneLink}`}
             aria-label={`Call Samay Care ${site.phone}`}
@@ -257,23 +235,41 @@ export default function Header() {
               <ArrowUpRight size={15} />
             </span>
           </a>
+
         </div>
 
-        {/* MOBILE MENU TOGGLE */}
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-samay-navy transition-all duration-300 hover:border-samay-teal hover:bg-samay-mint xl:hidden"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? (
-            <X size={21} strokeWidth={1.6} />
-          ) : (
-            <Menu size={21} strokeWidth={1.6} />
-          )}
-        </button>
+        {/* MOBILE HEADER ACTIONS */}
+        <div className="flex items-center gap-2 xl:hidden">
+
+          {/* BOOK NOW — ALWAYS VISIBLE */}
+          <a
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-samay-navy px-4 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-samay-teal sm:px-5"
+          >
+            Book Now
+            <ArrowUpRight size={15} />
+          </a>
+
+          {/* MOBILE MENU TOGGLE */}
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-samay-navy transition-all duration-300 hover:border-samay-teal hover:bg-samay-mint"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? (
+              <X size={21} strokeWidth={1.6} />
+            ) : (
+              <Menu size={21} strokeWidth={1.6} />
+            )}
+          </button>
+
+        </div>
+
       </div>
 
       {/* MOBILE NAVIGATION */}
@@ -312,6 +308,7 @@ export default function Header() {
 
             {/* MOBILE SERVICES ACCORDION */}
             <div className="border-b border-slate-100">
+
               <div className="flex items-center justify-between py-4">
                 <Link
                   href="/services"
@@ -376,6 +373,7 @@ export default function Header() {
                   </div>
                 </div>
               </div>
+
             </div>
 
             {regularNavigation.slice(2).map((item) => (
@@ -389,26 +387,17 @@ export default function Header() {
                 <ArrowUpRight size={15} className="text-slate-300" />
               </Link>
             ))}
+
           </nav>
 
-          {/* MOBILE ACTIONS */}
-          <div className="mt-7 grid grid-cols-2 gap-3">
+          {/* MOBILE CALL ACTION — NO BOOKING BUTTON HERE */}
+          <div className="mt-7">
             <a
               href={`tel:${site.phoneLink}`}
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-slate-200 px-3 text-[10px] font-bold text-samay-navy transition hover:border-samay-teal"
+              className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-slate-200 px-4 text-[11px] font-bold text-samay-navy transition hover:border-samay-teal hover:bg-samay-mint"
             >
-              <Phone size={14} />
-              Call Us
-            </a>
-
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-samay-navy px-3 text-[10px] font-extrabold uppercase tracking-wider text-white transition hover:bg-samay-teal"
-            >
-              Book Now
-              <ArrowUpRight size={15} />
+              <Phone size={15} />
+              Call Samay Care
             </a>
           </div>
 
@@ -418,8 +407,10 @@ export default function Header() {
               Currently serving Delhi NCR
             </p>
           </div>
+
         </div>
       </div>
+
     </header>
   );
 }

@@ -46,7 +46,7 @@ export default function Footer() {
         className="pointer-events-none absolute -right-20 -top-20 h-[340px] w-[340px] rounded-full border border-white/[0.04]"
       />
 
-      <div className="relative mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+      <div className="relative mx-auto max-w-[1480px] px-6 md:px-12 lg:px-16">
 
         {/* Premium booking banner */}
         {/* <div className="relative -top-px border-b border-white/10 py-12 md:py-16">
