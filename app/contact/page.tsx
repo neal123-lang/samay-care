@@ -70,99 +70,110 @@ const contactOptions = [
 export default function ContactPage() {
   return (
     <main className="overflow-hidden bg-[#f8faf8] text-[#203244]">
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#082747]">
-        {/* Decorative background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 -top-40 h-[560px] w-[560px] rounded-full border border-white/[0.07]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-24 h-[420px] w-[420px] rounded-full border border-white/[0.07]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-48 left-[38%] h-[430px] w-[430px] rounded-full bg-[#079f9d]/10 blur-[100px]"
-        />
+      
+{/* HERO */}
+<section className="relative isolate overflow-hidden bg-[#f8faf8]">
+  {/* Decorative background */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div className="absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-[#eaf5f3] blur-[110px]" />
+    <div className="absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-white blur-[100px]" />
+    <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(#082747_0.7px,transparent_0.7px)] [background-size:26px_26px]" />
+  </div>
 
-        <Container className="relative max-w-[1480px] px-6 pb-20 pt-8 md:px-12 md:pb-28 lg:px-16 lg:pt-10">
-          {/* <div className="text-white/55 [&_a]:text-white/65 [&_a:hover]:text-white [&_span]:text-white/85">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Contact Us" },
-              ]}
-            />
-          </div> */}
+  <Container className="relative max-w-[1480px] px-6 pb-16 pt-8 md:px-12 md:pb-24 lg:px-16 lg:pt-10">
 
-          <div className="mt-16 grid items-end gap-12 lg:mt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
-            <div>
-              <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2.5">
-                <span className="h-2 w-2 rounded-full bg-[#70d2c5]" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
-                  We are here to help
-                </span>
-              </div>
+    {/* Breadcrumbs - optional */}
+    {/* <Breadcrumbs
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Contact Us" },
+      ]}
+    /> */}
 
-             
+    <div className="mt-14 grid items-end gap-12 lg:mt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
 
-              <h1 className="mt-6 max-w-4xl text-[clamp(3.2rem,7vw,6.6rem)] font-medium leading-[0.99] tracking-[-0.065em] text-white">
-                A little help can
-                <br />
-                <span className="text-[#70d2c5]">
-                  make a difference.
-                </span>
-              </h1>
+      {/* Main heading */}
+      <div>
+        <div className="inline-flex items-center gap-3 rounded-full border border-[#dce9e5] bg-white px-4 py-2.5 shadow-sm">
+          <span className="h-2 w-2 rounded-full bg-[#079f9d]" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#082747]/70">
+            We are here to help
+          </span>
+        </div>
 
-              <p className="mt-8 max-w-xl text-base leading-8 text-white/65 md:text-lg">
-                Whether you are planning a hospital visit, arranging support
-                for a loved one or simply have a question, we would be glad
-                to hear from you.
-              </p>
-            </div>
+        <p className="mt-10 text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#079f9d]">
+          LET&apos;S TALK ABOUT YOUR NEXT STEP
+        </p>
 
-            <div className="relative lg:pb-3 lg:pl-8">
-              <div className="border-l border-white/20 pl-6 md:pl-8">
-                <Sparkles
-                  size={22}
-                  strokeWidth={1.4}
-                  className="text-[#70d2c5]"
-                />
-                <p className="mt-5 text-2xl font-medium leading-relaxed tracking-tight text-white md:text-3xl">
-                  Thoughtful assistance.
-                  <br />
-                  A more considered
-                  <br />
-                  healthcare journey.
-                </p>
-                <p className="mt-5 max-w-sm text-sm leading-7 text-white/50">
-                  Human support for the practical steps around hospital care,
-                  for patients and the people who care about them.
-                </p>
-              </div>
+        <h1 className="mt-6 max-w-4xl text-[clamp(3.2rem,7vw,6.6rem)] font-semibold leading-[0.99] tracking-[-0.07em] text-[#082747]">
+          A little help can
+          <br />
+          <span className="font-medium text-[#079f9d]">
+            make a difference.
+          </span>
+        </h1>
 
-              <div className="mt-9 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
-                <ArrowDownRight size={17} className="text-[#70d2c5]" />
-                LET&apos;S START A CONVERSATION
-              </div>
-            </div>
+        <p className="mt-8 max-w-xl text-base leading-8 text-[#71808d] md:text-lg">
+          Whether you are planning a hospital visit, arranging support
+          for a loved one or simply have a question, we would be glad
+          to hear from you.
+        </p>
+      </div>
+
+      {/* Supporting statement */}
+      <div className="relative lg:pb-3 lg:pl-8">
+        <div className="rounded-[24px] border border-[#e1ece7] bg-white p-7 shadow-[0_18px_50px_rgba(8,39,71,0.045)] md:p-9">
+
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf5f3] text-[#079f9d]">
+            <Sparkles size={22} strokeWidth={1.4} />
           </div>
 
-          <div className="mt-16 border-t border-white/15 pt-6 md:mt-20">
-            <div className="flex flex-col gap-4 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/55 sm:flex-row sm:items-center sm:justify-between">
-              <span>Samay Invotech Private Limited</span>
-              <span className="flex items-center gap-2">
-                <MapPin size={13} className="text-[#70d2c5]" />
-                Currently serving Delhi NCR
-              </span>
-            </div>
+          <p className="mt-6 text-2xl font-semibold leading-relaxed tracking-tight text-[#082747] md:text-3xl">
+            Thoughtful assistance.
+            <br />
+            A more considered
+            <br />
+            <span className="text-[#079f9d]">
+              healthcare journey.
+            </span>
+          </p>
+
+          <p className="mt-5 max-w-sm text-sm leading-7 text-[#71808d]">
+            Human support for the practical steps around hospital care,
+            for patients and the people who care about them.
+          </p>
+
+          <div className="mt-8 flex items-center gap-3 border-t border-[#edf2ef] pt-6 text-[10px] font-bold uppercase tracking-[0.18em] text-[#079f9d]">
+            <ArrowDownRight size={17} />
+            LET&apos;S START A CONVERSATION
           </div>
-        </Container>
-      </section>
+        </div>
+      </div>
+    </div>
+
+    {/* Bottom information strip */}
+    <div className="mt-14 border-t border-[#dce9e5] pt-6 md:mt-20">
+      <div className="flex flex-col gap-5 text-[10px] font-semibold uppercase tracking-[0.17em] text-[#71808d] sm:flex-row sm:items-center sm:justify-between">
+
+        <span className="text-[#082747]">
+          Samay Invotech Private Limited
+        </span>
+
+        <span className="flex items-center gap-2">
+          <MapPin size={14} className="text-[#079f9d]" />
+          Currently serving Delhi NCR
+        </span>
+      </div>
+    </div>
+  </Container>
+</section>
+
 
       {/* CONTACT SECTION */}
-      <section className="relative px-6 py-20 md:px-12 md:py-28 lg:px-16">
+      <section className="relative px-6 py-16 md:px-12 md:py-16 lg:px-16">
         <Container className="max-w-[1380px]">
           <div className="grid items-start gap-14 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
             {/* LEFT CONTACT INFORMATION */}

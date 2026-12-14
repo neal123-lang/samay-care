@@ -91,171 +91,192 @@ export default function Page() {
   return (
     <main className="overflow-hidden bg-[#f8faf8] text-samay-ink">
 
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-samay-navy text-white">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-40 -top-48 h-[650px] w-[650px] rounded-full border border-white/[0.07]" />
-          <div className="absolute -right-12 -top-20 h-[430px] w-[430px] rounded-full border border-white/[0.07]" />
-          <div className="absolute -bottom-48 -left-40 h-[500px] w-[500px] rounded-full bg-samay-teal/10 blur-[100px]" />
-          <div className="absolute right-[30%] top-20 h-52 w-52 rounded-full bg-samay-teal/10 blur-[90px]" />
+      
+{/* HERO */}
+<section className="relative isolate overflow-hidden bg-[#f8faf8] text-[#082747]">
+  {/* Background decoration */}
+  <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div className="absolute -right-40 -top-48 h-[600px] w-[600px] rounded-full bg-[#eaf5f3] blur-3xl" />
+    <div className="absolute -bottom-48 -left-40 h-[500px] w-[500px] rounded-full bg-white blur-3xl" />
+    <div className="absolute right-[30%] top-20 h-48 w-48 rounded-full bg-[#079f9d]/[0.06] blur-[90px]" />
+  </div>
+
+  <div className="relative mx-auto grid max-w-[1480px] items-center gap-16 px-6 py-20 md:px-12 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-16 lg:py-16">
+
+    {/* LEFT CONTENT */}
+    <div>
+      <div className="mb-8 flex items-center gap-3">
+        <span className="h-px w-10 bg-[#079f9d]" />
+        <span className="text-[10px] font-bold tracking-[0.3em] text-[#079f9d]">
+          WHY SAMAY CARE
+        </span>
+      </div>
+
+      <h1 className="max-w-4xl text-[42px] font-semibold leading-[1.12] tracking-[-0.055em] sm:text-5xl md:text-6xl lg:text-[68px]">
+        Healthcare is personal.
+        <span className="mt-2 block text-[#079f9d]">
+          The journey around it should feel that way too.
+        </span>
+      </h1>
+
+      <p className="mt-8 max-w-2xl text-base leading-8 text-[#71808d] md:text-lg md:leading-9">
+        We believe patients and families deserve practical
+        support through the steps that surround a hospital
+        visit. Samay Care brings human assistance and thoughtful
+        coordination together.
+      </p>
+
+      {/* CTA BUTTONS */}
+      <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+        <Link
+          href="/how-it-works"
+          className="group inline-flex min-h-[58px] items-center justify-center gap-4 rounded-full bg-[#079f9d] px-8 text-xs font-bold text-white shadow-lg shadow-[#079f9d]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#082747]"
+        >
+          Discover How It Works
+          <ArrowUpRight
+            size={17}
+            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </Link>
+
+        <Link
+          href="/carebuddy"
+          className="inline-flex min-h-[58px] items-center justify-center gap-4 rounded-full border border-[#082747]/15 bg-white px-8 text-xs font-bold text-[#082747] transition-all duration-300 hover:-translate-y-1 hover:border-[#079f9d] hover:text-[#079f9d]"
+        >
+          Meet Your CareBuddy
+          <ArrowRight size={16} />
+        </Link>
+      </div>
+
+      {/* TRUST POINTS */}
+      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5 border-t border-[#082747]/10 pt-7">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf5f3] text-[#079f9d]">
+            <ShieldCheck size={18} />
+          </div>
+          <span className="text-xs font-medium text-[#526474]">
+            Trained & verified CareBuddies
+          </span>
         </div>
 
-        <div className="relative mx-auto grid max-w-[1480px] items-center gap-16 px-6 py-24 md:px-14 md:py-32 lg:grid-cols-[1.15fr_0.85fr] lg:px-15 lg:py-36">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf5f3] text-[#079f9d]">
+            <HeartHandshake size={18} />
+          </div>
+          <span className="text-xs font-medium text-[#526474]">
+            Human, non-clinical assistance
+          </span>
+        </div>
+      </div>
+    </div>
 
+    {/* RIGHT VISUAL */}
+    <div className="relative mx-auto w-full max-w-[490px] lg:ml-auto">
+      <div className="absolute -inset-4 rounded-[2rem] border border-[#079f9d]/10" />
+
+      <div className="relative overflow-hidden rounded-[1.5rem] border border-[#082747]/[0.06] bg-white p-6 shadow-[0_25px_80px_rgba(8,39,71,0.08)] sm:p-9">
+
+        {/* Card header */}
+        <div className="flex items-center justify-between border-b border-[#082747]/10 pb-6">
           <div>
-            <div className="mb-9 flex items-center gap-3">
-              <span className="h-px w-10 bg-samay-teal" />
-              <span className="text-[10px] font-bold tracking-[0.3em] text-[#72d0c6]">
-                WHY SAMAY CARE
-              </span>
-            </div>
-
-            <h1 className="max-w-4xl text-[44px] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl md:text-6xl lg:text-[70px]">
-              Healthcare is personal.
-              <span className="mt-2 block text-[#72d0c6]">
-                The journey around it should feel that way too.
-              </span>
-            </h1>
-
-            <p className="mt-9 max-w-2xl text-base leading-8 text-white/65 md:text-lg md:leading-9">
-              We believe patients and families deserve practical
-              support through the steps that surround a hospital
-              visit. Samay Care brings human assistance and thoughtful
-              coordination together.
+            <p className="text-[9px] font-bold tracking-[0.25em] text-[#079f9d]">
+              THE SAMAY CARE APPROACH
             </p>
-
-            <div className="mt-11 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href="/how-it-works"
-                className="group inline-flex min-h-[58px] items-center justify-center gap-4 bg-samay-teal px-8 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-samay-navy"
-              >
-                Discover How It Works
-                <ArrowUpRight size={17} />
-              </Link>
-
-              <Link
-                href="/carebuddy"
-                className="inline-flex min-h-[58px] items-center justify-center gap-4 border border-white/25 px-8 text-xs font-bold text-white transition-all duration-300 hover:border-[#72d0c6] hover:text-[#72d0c6]"
-              >
-                Meet Your CareBuddy
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/15 pt-7">
-              <div className="flex items-center gap-3">
-                <ShieldCheck size={19} className="text-[#72d0c6]" />
-                <span className="text-xs text-white/65">
-                  Trained & verified CareBuddies
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <HeartHandshake size={19} className="text-[#72d0c6]" />
-                <span className="text-xs text-white/65">
-                  Human, non-clinical assistance
-                </span>
-              </div>
-            </div>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#082747]">
+              Care beyond the visit.
+            </h2>
           </div>
 
-          {/* HERO VISUAL */}
-          <div className="relative mx-auto w-full max-w-[490px]">
-            <div className="absolute -inset-4 border border-white/10" />
-
-            <div className="relative bg-[#eaf5f3] p-6 text-samay-navy sm:p-9">
-              <div className="flex items-center justify-between border-b border-samay-teal/15 pb-6">
-                <div>
-                  <p className="text-[9px] font-bold tracking-[0.25em] text-samay-teal">
-                    THE SAMAY CARE APPROACH
-                  </p>
-                  <h2 className="mt-3 text-2xl font-semibold tracking-tight">
-                    Care beyond the visit.
-                  </h2>
-                </div>
-
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-samay-teal">
-                  <HeartHandshake size={23} />
-                </div>
-              </div>
-
-              <div className="mt-8 space-y-3">
-                {[
-                  {
-                    icon: Clock3,
-                    title: "Time",
-                    text: "Making practical steps easier to navigate.",
-                  },
-                  {
-                    icon: HeartHandshake,
-                    title: "Human presence",
-                    text: "A CareBuddy when physical assistance matters.",
-                  },
-                  {
-                    icon: Users,
-                    title: "Connection",
-                    text: "Helping families stay involved.",
-                  },
-                ].map((item, index) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <div
-                      key={item.title}
-                      className="flex items-center gap-4 border border-samay-teal/10 bg-white p-5 transition-all duration-300 hover:border-samay-teal/40"
-                    >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#eaf5f3] text-samay-teal">
-                        <Icon size={22} strokeWidth={1.7} />
-                      </div>
-
-                      <div className="flex-1">
-                        <h3 className="text-sm font-bold">{item.title}</h3>
-                        <p className="mt-1 text-xs leading-5 text-slate-500">
-                          {item.text}
-                        </p>
-                      </div>
-
-                      <span className="text-[10px] font-bold tracking-widest text-samay-teal">
-                        0{index + 1}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-7 flex items-center justify-between border-t border-samay-teal/15 pt-6">
-                <div>
-                  <p className="text-xs font-bold">
-                    Thoughtful support.
-                  </p>
-                  <p className="mt-1 text-[10px] text-slate-500">
-                    Every step of the way.
-                  </p>
-                </div>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-samay-teal text-white">
-                  <Check size={18} />
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-7 -left-5 hidden items-center gap-3 bg-[#10395a] px-5 py-4 shadow-2xl sm:flex">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-samay-teal text-white">
-                <Compass size={20} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-white">
-                  A more guided journey
-                </p>
-                <p className="mt-1 text-[10px] text-white/55">
-                  Human assistance, thoughtfully coordinated
-                </p>
-              </div>
-            </div>
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf5f3] text-[#079f9d]">
+            <HeartHandshake size={23} />
           </div>
         </div>
-      </section>
+
+        {/* Approach points */}
+        <div className="mt-8 space-y-3">
+          {[
+            {
+              icon: Clock3,
+              title: "Time",
+              text: "Making practical steps easier to navigate.",
+            },
+            {
+              icon: HeartHandshake,
+              title: "Human presence",
+              text: "A CareBuddy when physical assistance matters.",
+            },
+            {
+              icon: Users,
+              title: "Connection",
+              text: "Helping families stay involved.",
+            },
+          ].map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.title}
+                className="group flex items-center gap-4 rounded-xl border border-[#082747]/[0.07] bg-[#f8faf8] p-5 transition-all duration-300 hover:border-[#079f9d]/30 hover:bg-[#eaf5f3]/60"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#079f9d] shadow-sm transition-colors group-hover:bg-[#079f9d] group-hover:text-white">
+                  <Icon size={22} strokeWidth={1.7} />
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-sm font-bold text-[#082747]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-5 text-[#71808d]">
+                    {item.text}
+                  </p>
+                </div>
+
+                <span className="text-[10px] font-bold tracking-widest text-[#079f9d]">
+                  0{index + 1}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Card footer */}
+        <div className="mt-7 flex items-center justify-between border-t border-[#082747]/10 pt-6">
+          <div>
+            <p className="text-xs font-bold text-[#082747]">
+              Thoughtful support.
+            </p>
+            <p className="mt-1 text-[10px] text-[#71808d]">
+              Every step of the way.
+            </p>
+          </div>
+
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#079f9d] text-white">
+            <Check size={18} />
+          </div>
+        </div>
+      </div>
+
+      {/* Floating label */}
+      <div className="absolute -bottom-7 -left-5 hidden items-center gap-3 rounded-xl border border-[#082747]/5 bg-white px-5 py-4 shadow-xl shadow-[#082747]/10 sm:flex">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#eaf5f3] text-[#079f9d]">
+          <Compass size={20} />
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-[#082747]">
+            A more guided journey
+          </p>
+          <p className="mt-1 text-[10px] text-[#71808d]">
+            Human assistance, thoughtfully coordinated
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* INTRODUCTION */}
-      <section className="bg-white px-6 py-24 md:px-14 md:py-32 lg:px-20">
+      <section className="bg-white px-6 py-24 md:px-14 md:py-16 lg:px-20">
         <div className="mx-auto grid max-w-[1480px] gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-24">
 
           <div>
@@ -320,7 +341,7 @@ export default function Page() {
       </section>
 
       {/* THREE PRINCIPLES */}
-      <section className="bg-[#f3f8f6] px-6 py-24 md:px-14 md:py-32 lg:px-20">
+      <section className="bg-[#f3f8f6] px-6 py-24 md:px-14 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1480px]">
           <SectionHeading
             eyebrow="WHAT MAKES US DIFFERENT"
@@ -372,7 +393,7 @@ export default function Page() {
       </section>
 
       {/* HUMAN + COORDINATION */}
-      <section className="bg-samay-navy px-6 py-24 text-white md:px-14 md:py-32 lg:px-20">
+      <section className="bg-samay-navy px-6 py-24 text-white md:px-14 md:py-16 lg:px-20">
         <div className="mx-auto grid max-w-[1480px] gap-16 lg:grid-cols-2 lg:items-center lg:gap-24">
           <div>
             <div className="mb-7 flex items-center gap-3">
@@ -460,7 +481,7 @@ export default function Page() {
       </section>
 
       {/* OUR VALUES */}
-      <section className="bg-white px-6 py-24 md:px-14 md:py-32 lg:px-20">
+      <section className="bg-white px-6 py-24 md:px-14 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1480px]">
           <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:items-end">
             <div>
@@ -517,7 +538,7 @@ export default function Page() {
       </section>
 
       {/* POSITIONING */}
-      <section className="bg-[#eaf5f3] px-6 py-24 md:px-14 md:py-28 lg:px-20">
+      <section className="bg-[#eaf5f3] px-6 py-24 md:px-14 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1050px] text-center">
           <div className="mx-auto mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-white text-samay-teal shadow-sm">
             <ShieldCheck size={25} />

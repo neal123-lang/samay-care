@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -22,7 +21,9 @@ import {
   Users,
   Navigation,
   Plus,
+  X,
 } from "lucide-react";
+import CTA from "@/components/CTA";
 
 const bookingUrl = "https://care.samaycare.com";
 
@@ -84,8 +85,7 @@ const journey = [
   {
     number: "05",
     title: "Diagnostics",
-    description:
-      "Navigate tests, diagnostic departments and the next steps.",
+    description: "Navigate tests, diagnostic departments and the next steps.",
     icon: FlaskConical,
     assistance: true,
   },
@@ -272,7 +272,9 @@ function Eyebrow({
   centered?: boolean;
 }) {
   return (
-    <div className={`mb-6 flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
+    <div
+      className={`mb-6 flex items-center gap-3 ${centered ? "justify-center" : ""}`}
+    >
       <span className={`h-px w-9 ${light ? "bg-[#72d0c6]" : "bg-[#079f9d]"}`} />
       <span
         className={`text-[10px] font-bold uppercase tracking-[0.26em] ${
@@ -282,7 +284,9 @@ function Eyebrow({
         {children}
       </span>
       {centered && (
-        <span className={`h-px w-9 ${light ? "bg-[#72d0c6]" : "bg-[#079f9d]"}`} />
+        <span
+          className={`h-px w-9 ${light ? "bg-[#72d0c6]" : "bg-[#079f9d]"}`}
+        />
       )}
     </div>
   );
@@ -292,100 +296,113 @@ export default function OPDAssistancePage() {
   return (
     <main className="overflow-hidden bg-[#f8faf8] text-[#203244]">
       {/* HERO */}
-      <section className="relative isolate min-h-[780px] overflow-hidden bg-[#061f35] text-white lg:min-h-[850px]">
-        <div className="absolute inset-0 -z-20">
-          <Image
-            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=85&w=2200&auto=format&fit=crop"
-            alt="A calm and welcoming healthcare environment"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-35"
-          />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061f35] via-[#061f35]/95 to-[#082747]/55" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061f35] via-transparent to-[#061f35]/30" />
-        <div className="absolute -right-40 -top-44 -z-10 h-[570px] w-[570px] rounded-full border border-white/[0.07]" />
-        <div className="absolute -right-10 top-20 -z-10 h-[350px] w-[350px] rounded-full border border-white/[0.07]" />
-        <div className="absolute bottom-10 left-[35%] -z-10 h-72 w-72 rounded-full bg-[#079f9d]/10 blur-[100px]" />
 
-        <div className="mx-auto grid min-h-[780px] max-w-[1480px] items-center gap-14 px-6 pb-24 pt-36 md:px-12 lg:min-h-[850px] lg:grid-cols-[1.05fr_0.95fr] lg:px-20">
-          <div className="max-w-3xl">
-            <Eyebrow light>OPD Assistance · Samay Care</Eyebrow>
+      {/* OPD ASSISTANCE HERO */}
+      <section className="relative isolate overflow-hidden bg-[#f8faf8] text-[#082747]">
+        {/* Background accents */}
+        <div className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[600px] w-[600px] rounded-full border border-[#079f9d]/[0.09]" />
+        <div className="pointer-events-none absolute right-0 top-20 -z-10 h-[420px] w-[420px] rounded-full bg-[#eaf5f3] blur-[110px]" />
+        <div className="pointer-events-none absolute -bottom-40 left-[20%] -z-10 h-[400px] w-[400px] rounded-full bg-white blur-[100px]" />
 
-            <p className="mb-7 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/50 md:text-xs">
+        <div className="mx-auto grid min-h-[760px] max-w-[1480px] items-center gap-16 px-6 pb-20 pt-32 md:px-12 lg:min-h-[800px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-20 lg:pb-24 lg:pt-36">
+          {/* LEFT CONTENT */}
+          <div className="relative max-w-3xl">
+            <Eyebrow>OPD Assistance · Samay Care</Eyebrow>
+
+            <p className="mb-6 mt-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#079f9d] md:text-xs">
               A MORE CONSIDERED HOSPITAL EXPERIENCE
             </p>
 
-            <h1 className="text-[clamp(3rem,6.7vw,5.3rem)] font-semibold leading-[0.99] tracking-[-0.065em]">
+            <h1 className="text-[clamp(3rem,6.7vw,5.3rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-[#082747]">
               Your OPD journey.
-              <span className="mt-3 block font-normal text-[#72d0c6]">
+              <span className="mt-2 block font-normal text-[#079f9d]">
                 Thoughtfully supported.
               </span>
             </h1>
 
-            <p className="mt-9 max-w-xl text-base leading-8 text-white/70 md:text-lg md:leading-9">
+            <p className="mt-8 max-w-xl text-base leading-8 text-[#71808d] md:text-lg md:leading-9">
               From booking the appointment to collecting reports and planning
               the next step, your CareBuddy helps you navigate the practical
               parts of the journey.
             </p>
 
-            <p className="mt-6 text-sm font-semibold text-white">
+            <p className="mt-6 text-sm font-semibold leading-7 text-[#082747]">
               You focus on your health. Your CareBuddy helps with the rest.
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            {/* CTAs */}
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={bookingUrl}
-                className="group inline-flex min-h-[58px] items-center justify-center gap-7 bg-[#079f9d] px-8 text-[10px] font-bold uppercase tracking-[0.17em] text-white transition duration-300 hover:bg-white hover:text-[#082747]"
+                className="group inline-flex min-h-[58px] items-center justify-center gap-7 rounded-xl bg-[#079f9d] px-8 text-[10px] font-bold uppercase tracking-[0.15em] text-white shadow-[0_8px_24px_rgba(7,159,157,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#078d89] hover:shadow-[0_12px_30px_rgba(7,159,157,0.22)]"
               >
                 Book OPD Assistance
-                <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                />
               </Link>
+
               <Link
                 href="/carebuddy"
-                className="inline-flex min-h-[58px] items-center justify-center gap-5 border border-white/25 px-8 text-[10px] font-bold uppercase tracking-[0.17em] text-white transition-colors hover:border-[#72d0c6] hover:text-[#72d0c6]"
+                className="inline-flex min-h-[58px] items-center justify-center gap-5 rounded-xl border border-[#d9e6e2] bg-white px-8 text-[10px] font-bold uppercase tracking-[0.15em] text-[#082747] transition-all duration-300 hover:border-[#079f9d] hover:bg-[#f1f8f6]"
               >
                 Meet your CareBuddy
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="text-[#079f9d]" />
               </Link>
             </div>
 
-            <div className="mt-14 grid max-w-xl gap-5 border-t border-white/15 pt-7 sm:grid-cols-2">
+            {/* TRUST POINTS */}
+            <div className="mt-12 grid max-w-xl gap-5 border-t border-[#dce8e4] pt-7 sm:grid-cols-2">
               <div className="flex items-center gap-3">
-                <ShieldCheck size={19} className="shrink-0 text-[#72d0c6]" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf5f3]">
+                  <ShieldCheck size={19} className="text-[#079f9d]" />
+                </div>
+                <span className="text-xs font-semibold leading-5 text-[#526474]">
                   Trained & verified CareBuddies
                 </span>
               </div>
+
               <div className="flex items-center gap-3">
-                <HeartHandshake size={19} className="shrink-0 text-[#72d0c6]" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf5f3]">
+                  <HeartHandshake size={19} className="text-[#079f9d]" />
+                </div>
+                <span className="text-xs font-semibold leading-5 text-[#526474]">
                   Non-clinical assistance
                 </span>
               </div>
             </div>
           </div>
 
-          {/* EDITORIAL HERO VISUAL */}
-          <div className="relative mx-auto w-full max-w-[530px]">
-            <div className="absolute -inset-4 border border-white/15" />
-            <div className="relative overflow-hidden bg-[#eaf5f3] p-5 text-[#082747] sm:p-8">
-              <div className="flex items-center justify-between border-b border-[#d4e5df] pb-6">
+          {/* RIGHT EDITORIAL VISUAL */}
+          <div className="relative mx-auto w-full max-w-[540px] lg:ml-auto">
+            {/* Decorative frame */}
+            <div className="absolute -inset-3 rounded-[30px] border border-[#cfe5df]" />
+
+            <div className="relative overflow-hidden rounded-[24px] border border-[#e0ece8] bg-white p-5 shadow-[0_25px_80px_rgba(8,39,71,0.09)] sm:p-8">
+              {/* Visual header */}
+              <div className="flex items-center justify-between border-b border-[#edf2ef] pb-6">
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#078d89]">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#079f9d]">
                     The OPD experience
                   </p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#082747] sm:text-2xl">
                     One journey. Better organised.
                   </h2>
+                  <p className="mt-2 text-xs leading-5 text-[#87959e]">
+                    Practical assistance through your hospital visit.
+                  </p>
                 </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#079f9d]">
-                  <HeartHandshake size={22} />
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eaf5f3] text-[#079f9d]">
+                  <HeartHandshake size={23} strokeWidth={1.6} />
                 </div>
               </div>
 
-              <div className="mt-7 space-y-3">
+              {/* Journey steps */}
+              <div className="relative mt-7 space-y-3">
+                <div className="absolute bottom-8 left-[21px] top-8 w-px bg-[#d9ebe5]" />
+
                 {[
                   {
                     icon: CalendarCheck,
@@ -409,23 +426,26 @@ export default function OPDAssistancePage() {
                   },
                 ].map((item, index) => {
                   const Icon = item.icon;
+
                   return (
                     <div
                       key={item.title}
-                      className="flex items-center gap-4 border border-[#dceae5] bg-white p-4 transition-all duration-300 hover:border-[#079f9d]/50 hover:shadow-md"
+                      className="group relative flex items-center gap-4 rounded-xl border border-[#e8efec] bg-[#fbfdfc] p-4 transition-all duration-300 hover:border-[#b9ded6] hover:bg-[#f4faf8] hover:shadow-[0_8px_25px_rgba(8,39,71,0.045)]"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#eaf5f3] text-[#078d89]">
+                      <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#dcece6] bg-[#eaf5f3] text-[#079f9d] transition-colors group-hover:bg-[#dff1ec]">
                         <Icon size={21} strokeWidth={1.7} />
                       </div>
+
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-bold text-[#082747]">
                           {item.title}
                         </p>
-                        <p className="mt-1 text-xs text-[#71808d]">
+                        <p className="mt-1 text-xs leading-5 text-[#87959e]">
                           {item.subtitle}
                         </p>
                       </div>
-                      <span className="text-[10px] font-bold tracking-widest text-[#079f9d]">
+
+                      <span className="text-[10px] font-bold tracking-widest text-[#079f9d]/70">
                         0{index + 1}
                       </span>
                     </div>
@@ -433,43 +453,36 @@ export default function OPDAssistancePage() {
                 })}
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#d4e5df] pt-5">
+              {/* Bottom card */}
+              <div className="mt-6 flex items-center justify-between gap-4 rounded-xl bg-[#eaf5f3] p-4 sm:p-5">
                 <div>
                   <p className="text-xs font-bold text-[#082747]">
                     Supported by a CareBuddy
                   </p>
-                  <p className="mt-1 text-[10px] text-[#71808d]">
+                  <p className="mt-1 text-[10px] leading-5 text-[#71808d]">
                     Practical help throughout your visit
                   </p>
                 </div>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#079f9d] text-white">
-                  <Check size={18} />
-                </div>
-              </div>
-            </div>
 
-            <div className="absolute -bottom-7 -left-4 hidden items-center gap-3 border border-white/10 bg-[#10395a] px-5 py-4 shadow-2xl sm:flex">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#079f9d]">
-                <Users size={18} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-white">
-                  Human assistance
-                </p>
-                <p className="mt-1 text-[10px] text-white/55">
-                  When the journey matters
-                </p>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#079f9d] text-white">
+                  <Check size={19} />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="relative border-t border-white/10">
-          <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-5 px-6 py-5 md:px-12 lg:px-20">
-            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/45">
-              Currently serving Delhi NCR
-            </p>
-            <div className="flex flex-wrap gap-x-7 gap-y-2 text-xs font-medium text-white/75">
+        {/* SERVICE AREA STRIP */}
+        <div className="relative border-t border-[#e2ece8] bg-white/70">
+          <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-5 px-6 py-6 md:px-12 lg:px-20">
+            <div className="flex items-center gap-3">
+              <MapPin size={16} className="text-[#079f9d]" />
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#71808d]">
+                Currently serving Delhi NCR
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-x-7 gap-y-2 text-xs font-semibold text-[#526474]">
               <span>Delhi</span>
               <span>Gurugram</span>
               <span>Noida</span>
@@ -480,7 +493,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="bg-white px-6 py-24 md:px-12 md:py-32 lg:px-20">
+      <section className="bg-white px-6 py-16 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto grid max-w-[1320px] items-center gap-16 lg:grid-cols-[1fr_0.95fr] lg:gap-24">
           <div>
             <Eyebrow>A more convenient OPD experience</Eyebrow>
@@ -490,15 +503,14 @@ export default function OPDAssistancePage() {
 
             <p className="mt-8 text-sm leading-8 text-[#71808d] md:text-base">
               An OPD visit can involve multiple steps — appointment
-              coordination, registration, tokens, finding the right
-              department, diagnostic coordination, pharmacy-related tasks
-              and report collection.
+              coordination, registration, tokens, finding the right department,
+              diagnostic coordination, pharmacy-related tasks and report
+              collection.
             </p>
 
             <p className="mt-5 text-sm leading-8 text-[#71808d] md:text-base">
-              Samay Care helps make these practical parts of the journey
-              easier to navigate with the support of a trained, verified
-              CareBuddy.
+              Samay Care helps make these practical parts of the journey easier
+              to navigate with the support of a trained, verified CareBuddy.
             </p>
 
             <div className="mt-9 flex items-start gap-4 border-l-2 border-[#079f9d] py-2 pl-5">
@@ -559,7 +571,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* WHAT CAREBUDDY HELPS WITH */}
-      <section className="bg-[#f3f8f6] px-6 py-24 md:px-12 md:py-32 lg:px-20">
+      <section className="bg-[#f3f8f6] px-6 py-16 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-14 grid gap-7 md:grid-cols-[1fr_0.7fr] md:items-end">
             <div>
@@ -569,9 +581,8 @@ export default function OPDAssistancePage() {
               </h2>
             </div>
             <p className="text-sm leading-8 text-[#71808d] md:pb-2 md:text-base">
-              From the first hospital counter to the collection of reports,
-              your CareBuddy helps coordinate the non-clinical parts of
-              your visit.
+              From the first hospital counter to the collection of reports, your
+              CareBuddy helps coordinate the non-clinical parts of your visit.
             </p>
           </div>
 
@@ -606,49 +617,65 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* OPD JOURNEY */}
-      <section className="relative overflow-hidden bg-[#082747] px-6 py-24 text-white md:px-12 md:py-32 lg:px-20">
-        <div className="absolute -right-36 -top-36 h-[500px] w-[500px] rounded-full border border-white/[0.06]" />
-        <div className="absolute -left-36 bottom-0 h-[380px] w-[380px] rounded-full bg-[#079f9d]/10 blur-[100px]" />
+      <section className="relative overflow-hidden bg-[#f8faf8] px-6 py-16 md:px-12 md:py-16 lg:px-20">
+        {/* Background accents */}
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full border border-[#079f9d]/[0.08]" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[#eaf5f3] blur-[100px]" />
 
         <div className="relative mx-auto max-w-[1320px]">
+          {/* SECTION HEADING */}
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow light centered>
-              From appointment to follow-up
-            </Eyebrow>
-            <h2 className="text-4xl font-semibold leading-[1.1] tracking-[-0.05em] md:text-6xl">
+            <div className="flex justify-center">
+              <Eyebrow centered>From appointment to follow-up</Eyebrow>
+            </div>
+
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-[-0.05em] text-[#082747] md:text-5xl lg:text-6xl">
               One journey.
-              <span className="block font-normal text-[#72d0c6]">
+              <span className="block font-normal text-[#079f9d]">
                 Supported at every step.
               </span>
             </h2>
-            <p className="mt-6 text-sm leading-8 text-white/55 md:text-base">
+
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#71808d] md:text-base">
               Your OPD visit has several moving parts. Here&apos;s how the
-              journey comes together.
+              journey comes together, with practical assistance along the way.
             </p>
           </div>
 
-          {/* Desktop timeline */}
+          {/* DESKTOP TIMELINE */}
           <div className="relative mt-20 hidden lg:block">
-            <div className="absolute left-[6%] right-[6%] top-[20px] h-px bg-white/20" />
+            {/* Timeline connector */}
+            <div className="absolute left-[6%] right-[6%] top-[24px] h-px bg-[#d6e8e2]" />
+
             <div className="grid grid-cols-8 gap-4">
               {journey.map((step) => {
                 const Icon = step.icon;
+
                 return (
                   <div key={step.number} className="relative text-center">
-                    <div className="relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#72d0c6]/40 bg-[#079f9d] text-xs font-bold text-white shadow-[0_0_0_7px_#082747]">
+                    {/* Step number */}
+                    <div className="relative z-10 mx-auto flex h-12 w-12 items-center justify-center rounded-full border-[5px] border-[#f8faf8] bg-[#079f9d] text-xs font-bold text-white shadow-[0_0_0_1px_#b8ddd4]">
                       {Number(step.number)}
                     </div>
-                    <div className="mx-auto mt-7 flex h-[70px] w-[70px] items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[#72d0c6]">
-                      <Icon size={27} strokeWidth={1.6} />
+
+                    {/* Icon */}
+                    <div className="mx-auto mt-7 flex h-[76px] w-[76px] items-center justify-center rounded-2xl border border-[#deece7] bg-white text-[#079f9d] shadow-[0_8px_25px_rgba(8,39,71,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-[#a8d8ce] hover:shadow-[0_12px_30px_rgba(8,39,71,0.08)]">
+                      <Icon size={28} strokeWidth={1.6} />
                     </div>
-                    <h3 className="mt-5 text-sm font-semibold text-white">
+
+                    {/* Content */}
+                    <h3 className="mt-6 text-sm font-semibold leading-6 text-[#082747]">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-xs leading-6 text-white/50">
+
+                    <p className="mt-3 text-xs leading-6 text-[#82909a]">
                       {step.description}
                     </p>
+
+                    {/* CareBuddy indicator */}
                     {step.assistance && (
-                      <span className="mt-4 inline-flex border border-[#72d0c6]/20 bg-[#079f9d]/15 px-2.5 py-1.5 text-[9px] font-semibold text-[#72d0c6]">
+                      <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#e5f5ef] px-3 py-1.5 text-[9px] font-bold text-[#15965f]">
+                        <Check size={11} strokeWidth={2.8} />
                         CareBuddy assists
                       </span>
                     )}
@@ -658,50 +685,61 @@ export default function OPDAssistancePage() {
             </div>
           </div>
 
-          {/* Mobile timeline */}
-          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:hidden">
+          {/* MOBILE / TABLET TIMELINE */}
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:hidden">
             {journey.map((step) => {
               const Icon = step.icon;
+
               return (
-                <div
+                <article
                   key={step.number}
-                  className="flex gap-4 border border-white/10 bg-white/[0.04] p-5"
+                  className="group rounded-2xl border border-[#e3ece8] bg-white p-6 shadow-[0_8px_28px_rgba(8,39,71,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b8ddd4] hover:shadow-[0_14px_35px_rgba(8,39,71,0.07)]"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#079f9d]/15 text-[#72d0c6]">
-                    <Icon size={22} />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-[#72d0c6]">
-                        {step.number}
-                      </span>
-                      <h3 className="text-sm font-semibold text-white">
-                        {step.title}
-                      </h3>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf5f3] text-xs font-bold text-[#079f9d]">
+                      {Number(step.number)}
+                    </span>
+
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eaf5f3] text-[#079f9d] transition-colors group-hover:bg-[#dff1ec]">
+                      <Icon size={23} strokeWidth={1.7} />
                     </div>
-                    <p className="mt-2 text-xs leading-6 text-white/55">
-                      {step.description}
-                    </p>
-                    {step.assistance && (
-                      <p className="mt-2 text-[10px] font-semibold text-[#72d0c6]">
-                        CareBuddy assists
-                      </p>
-                    )}
                   </div>
-                </div>
+
+                  <h3 className="mt-6 text-base font-semibold text-[#082747]">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-2 text-xs leading-7 text-[#71808d]">
+                    {step.description}
+                  </p>
+
+                  {step.assistance && (
+                    <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#e5f5ef] px-3 py-2 text-[10px] font-bold text-[#15965f]">
+                      <Check size={12} strokeWidth={2.8} />
+                      CareBuddy assists
+                    </div>
+                  )}
+                </article>
               );
             })}
           </div>
 
-          <div className="mx-auto mt-20 max-w-2xl border-t border-white/15 pt-12 text-center">
-            <h3 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+          {/* BOTTOM MESSAGE */}
+          <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-[#dcebe6] bg-white px-6 py-9 text-center shadow-[0_10px_35px_rgba(8,39,71,0.035)] md:mt-20 md:px-12 md:py-12">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eaf5f3] text-[#079f9d]">
+              <HeartHandshake size={24} strokeWidth={1.6} />
+            </div>
+
+            <h3 className="mt-6 text-2xl font-semibold tracking-[-0.035em] text-[#082747] md:text-3xl">
               One journey. One CareBuddy. Less hassle.
             </h3>
-            <p className="mt-5 text-sm leading-7 text-white/55">
-              Your CareBuddy helps coordinate the non-clinical parts of
-              the journey so you can focus on what matters.
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#71808d]">
+              Your CareBuddy helps coordinate the non-clinical parts of the
+              journey so you can focus on what matters.
             </p>
-            <p className="mt-4 text-sm font-semibold text-[#72d0c6]">
+
+            <p className="mt-5 text-sm font-semibold text-[#079f9d]">
               You focus on what matters. We help with the journey.
             </p>
           </div>
@@ -709,7 +747,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* SERVICE BOUNDARIES */}
-      <section className="bg-white px-6 py-24 md:px-12 md:py-32 lg:px-20">
+      <section className="bg-white px-6 py-16 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1320px]">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <Eyebrow centered>Clear expectations</Eyebrow>
@@ -717,8 +755,8 @@ export default function OPDAssistancePage() {
               Know what your CareBuddy helps with.
             </h2>
             <p className="mt-6 text-sm leading-8 text-[#71808d]">
-              Clear service boundaries make the experience more transparent
-              for patients and families.
+              Clear service boundaries make the experience more transparent for
+              patients and families.
             </p>
           </div>
 
@@ -735,10 +773,7 @@ export default function OPDAssistancePage() {
               <ul className="mt-9 space-y-5">
                 {expectations.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <Check
-                      size={17}
-                      className="mt-1 shrink-0 text-[#079f9d]"
-                    />
+                    <Check size={17} className="mt-1 shrink-0 text-[#079f9d]" />
                     <span className="text-sm leading-7 text-[#526676]">
                       {item}
                     </span>
@@ -749,8 +784,8 @@ export default function OPDAssistancePage() {
 
             <div className="border border-[#e4e9eb] bg-[#f8fafb] p-8 md:p-11">
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center bg-[#082747] text-white">
-                  <ShieldCheck size={22} />
+                <div className="flex h-11 w-11 items-center justify-center bg-red-200 text-[#d40303]">
+                  <X size={22} />
                 </div>
                 <h3 className="text-xl font-semibold text-[#082747]">
                   What we do not provide
@@ -759,8 +794,8 @@ export default function OPDAssistancePage() {
               <ul className="mt-9 space-y-5">
                 {boundaries.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="mt-1 flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-[#082747]/10 text-[#082747]">
-                      <Plus size={12} />
+                    <span className="mt-1 flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-red-200 text-[#f10404]">
+                      <X size={12} />
                     </span>
                     <span className="text-sm leading-7 text-[#526676]">
                       {item}
@@ -772,15 +807,15 @@ export default function OPDAssistancePage() {
           </div>
 
           <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-7 text-[#8a98a1]">
-            CareBuddies provide non-clinical assistance only. Medical
-            decisions, treatment and clinical responsibilities remain
-            with qualified healthcare professionals.
+            CareBuddies provide non-clinical assistance only. Medical decisions,
+            treatment and clinical responsibilities remain with qualified
+            healthcare professionals.
           </p>
         </div>
       </section>
 
       {/* WHY SAMAY CARE */}
-      <section className="bg-[#eaf5f3] px-6 py-24 md:px-12 md:py-32 lg:px-20">
+      <section className="bg-[#eaf5f3] px-6 py-16 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1320px]">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-24">
             <div>
@@ -826,7 +861,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* BOOKING PROCESS */}
-      <section className="bg-white px-6 py-24 md:px-12 md:py-32 lg:px-20">
+      <section className="bg-white px-6 py-16 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto max-w-[1320px]">
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow centered>Getting started</Eyebrow>
@@ -834,8 +869,8 @@ export default function OPDAssistancePage() {
               A simpler way to get started.
             </h2>
             <p className="mt-6 text-sm leading-8 text-[#71808d]">
-              Start your booking online and share the details of the
-              assistance you need.
+              Start your booking online and share the details of the assistance
+              you need.
             </p>
           </div>
 
@@ -853,7 +888,7 @@ export default function OPDAssistancePage() {
                     </span>
                     <Icon size={23} className="text-[#079f9d]" />
                   </div>
-                  <h3 className="mt-7 text-lg font-semibold text-[#082747]"> 
+                  <h3 className="mt-7 text-lg font-semibold text-[#082747]">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-[#71808d]">
@@ -877,7 +912,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* SERVICE AREA */}
-      <section className="bg-[#f3f8f6] px-6 py-20 md:px-12 md:py-24 lg:px-20">
+      <section className="bg-[#f3f8f6] px-6 py-20 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <Eyebrow>Current service availability</Eyebrow>
@@ -885,8 +920,8 @@ export default function OPDAssistancePage() {
               OPD Assistance across Delhi NCR.
             </h2>
             <p className="mt-5 text-sm leading-7 text-[#71808d] md:text-base">
-              Samay Care is currently live across Delhi, Gurugram, Noida
-              and Faridabad. Other locations are coming soon.
+              Samay Care is currently live across Delhi, Gurugram, Noida and
+              Faridabad. Other locations are coming soon.
             </p>
           </div>
 
@@ -907,7 +942,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white px-6 py-24 md:px-12 md:py-32 lg:px-20">
+      <section className="bg-white px-6 py-16 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Eyebrow>Questions & answers</Eyebrow>
@@ -915,8 +950,8 @@ export default function OPDAssistancePage() {
               Everything you need to know.
             </h2>
             <p className="mt-6 text-sm leading-8 text-[#71808d]">
-              A little more clarity about OPD Assistance, CareBuddies
-              and how Samay Care helps coordinate your hospital journey.
+              A little more clarity about OPD Assistance, CareBuddies and how
+              Samay Care helps coordinate your hospital journey.
             </p>
 
             <div className="mt-9 border border-[#dce9e3] bg-[#f3f8f6] p-6">
@@ -965,46 +1000,7 @@ export default function OPDAssistancePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="relative isolate overflow-hidden bg-[#061f35] px-6 py-28 text-white md:px-12 md:py-36 lg:px-20">
-        <div className="absolute -right-36 -top-44 -z-10 h-[600px] w-[600px] rounded-full border border-white/[0.07]" />
-        <div className="absolute -right-10 -top-16 -z-10 h-[350px] w-[350px] rounded-full border border-white/[0.07]" />
-        <div className="absolute -bottom-44 -left-24 -z-10 h-[380px] w-[380px] rounded-full bg-[#079f9d]/10 blur-[100px]" />
-
-        <div className="relative mx-auto max-w-4xl text-center">
-          <Eyebrow light centered>Your healthcare journey</Eyebrow>
-          <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] md:text-7xl">
-            You focus on your health.
-            <span className="mt-3 block font-normal text-[#72d0c6]">
-              We&apos;ll help with the journey.
-            </span>
-          </h2>
-          <p className="mx-auto mt-8 max-w-2xl text-sm leading-8 text-white/60 md:text-base">
-            Make your next OPD visit more organised with practical,
-            non-clinical assistance from Samay Care.
-          </p>
-
-          <div className="mt-11 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              href={bookingUrl}
-              className="group inline-flex min-h-[58px] items-center justify-center gap-5 bg-[#079f9d] px-9 text-[10px] font-bold uppercase tracking-[0.17em] text-white transition-colors hover:bg-white hover:text-[#082747]"
-            >
-              Book OPD Assistance
-              <ArrowUpRight size={17} />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[58px] items-center justify-center gap-5 border border-white/25 px-9 text-[10px] font-bold uppercase tracking-[0.17em] text-white transition-colors hover:border-[#72d0c6] hover:text-[#72d0c6]"
-            >
-              Talk to our team
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <p className="mt-10 text-[10px] font-medium uppercase tracking-[0.2em] text-white/35">
-            Samay Care · Making healthcare convenient
-          </p>
-        </div>
-      </section>
+      <CTA />
     </main>
   );
 }

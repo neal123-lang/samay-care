@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,7 +58,8 @@ const services = [
       "Practical assistance around the journey",
     ],
     image: "/images/hero-carebuddy.jpg",
-    imageAlt: "CareBuddy offering practical assistance during a hospital journey",
+    imageAlt:
+      "CareBuddy offering practical assistance during a hospital journey",
     theme: "navy",
   },
   {
@@ -130,49 +130,53 @@ const benefits = [
 export default function ServicesPage() {
   return (
     <main className="overflow-hidden bg-[#f8faf8] text-[#203244]">
+      {/* =====================================================
+    HERO 
+===================================================== */}
 
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#061f35] text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:76px_76px]" />
+      <section className="relative isolate overflow-hidden bg-[#f8faf8] text-[#082747]">
+        {/* BACKGROUND DECORATION */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute -right-40 -top-48 h-[650px] w-[650px] rounded-full bg-[#079f9d]/[0.07] blur-[130px]" />
+          <div className="absolute -bottom-48 -left-40 h-[550px] w-[550px] rounded-full bg-[#eaf5f3] blur-[120px]" />
+          <div className="absolute right-[30%] top-20 h-64 w-64 rounded-full bg-white blur-[100px]" />
+        </div>
 
-        <div className="pointer-events-none absolute -right-40 -top-48 h-[650px] w-[650px] rounded-full border border-white/[0.08]" />
-        <div className="pointer-events-none absolute -right-10 -top-20 h-[420px] w-[420px] rounded-full border border-white/[0.08]" />
-        <div className="pointer-events-none absolute -bottom-48 -left-40 h-[550px] w-[550px] rounded-full bg-[#079f9d]/15 blur-[120px]" />
-
-        <div className="relative mx-auto grid max-w-[1480px] items-center gap-16 px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28 lg:grid-cols-[1.05fr_.95fr] lg:px-20">
-
+        <div className="relative mx-auto grid max-w-[1480px] items-center gap-16 px-6 pb-20 pt-16 md:px-12 md:pb-28 md:pt-24 lg:grid-cols-[1.05fr_.95fr] lg:px-20">
+          {/* LEFT CONTENT */}
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2.5 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-[#78d1c5] shadow-[0_0_14px_rgba(120,209,197,0.8)]" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-white/80">
-                THOUGHTFUL HEALTHCARE ASSISTANCE
+            <div className="inline-flex items-center gap-3 rounded-full border border-[#079f9d]/15 bg-white px-4 py-2.5 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#079f9d]" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#079f9d]">
+                Thoughtful Healthcare Assistance
               </span>
             </div>
 
-            <p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.34em] text-[#78d1c5]">
+            <p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.34em] text-[#079f9d]">
               THE SAMAY CARE COLLECTION
             </p>
 
-            <h1 className="mt-7 max-w-[760px] text-[clamp(2.5rem,6.3vw,5rem)] font-semibold leading-[1.15] tracking-[-0.030em]">
+            <h1 className="mt-7 max-w-[760px] text-[clamp(2.5rem,6.3vw,5rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-[#082747]">
               Every healthcare
               <br />
               journey deserves
               <br />
-              <span className="font-medium text-[#78d1c5]">
+              <span className="font-medium text-[#079f9d]">
                 thoughtful support.
               </span>
             </h1>
 
-            <p className="mt-9 max-w-[520px] text-[14px] leading-[2] text-white/65 md:text-[15px]">
-              From an outpatient consultation to a planned surgery
-              or hospital stay, Samay Care helps patients and families
-              navigate the practical details around healthcare.
+            <p className="mt-8 max-w-[520px] text-[14px] leading-[2] text-[#71808d] md:text-[15px]">
+              From an outpatient consultation to a planned surgery or hospital
+              stay, Samay Care helps patients and families navigate the
+              practical details around healthcare.
             </p>
 
+            {/* CTA BUTTONS */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/how-it-works"
-                className="group inline-flex min-h-[58px] items-center gap-6 rounded-full bg-[#079f9d] px-7 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white shadow-xl shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#082747]"
+                className="group inline-flex min-h-[58px] items-center gap-6 rounded-full bg-[#079f9d] px-7 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white shadow-lg shadow-[#079f9d]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#082747]"
               >
                 Discover how it works
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45">
@@ -182,41 +186,50 @@ export default function ServicesPage() {
 
               <Link
                 href="/carebuddy"
-                className="inline-flex min-h-[58px] items-center gap-3 rounded-full border border-white/20 px-7 text-[10px] font-bold uppercase tracking-[0.15em] text-white/85 transition hover:border-[#78d1c5] hover:bg-white/[0.06]"
+                className="inline-flex min-h-[58px] items-center gap-3 rounded-full border border-[#082747]/15 bg-white px-7 text-[10px] font-bold uppercase tracking-[0.15em] text-[#082747] transition-all duration-300 hover:-translate-y-1 hover:border-[#079f9d] hover:text-[#079f9d]"
               >
                 Meet your CareBuddy
                 <ArrowRight size={16} />
               </Link>
             </div>
 
-            <div className="mt-14 grid max-w-[510px] grid-cols-3 border-t border-white/15 pt-7">
+            {/* SERVICE CATEGORIES */}
+            <div className="mt-14 grid max-w-[510px] grid-cols-3 border-t border-[#082747]/10 pt-7">
               <div className="pr-3">
-                <HeartPulse size={19} className="text-[#78d1c5]" />
-                <p className="mt-3 text-[10px] font-semibold leading-5 text-white/80">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf5f3]">
+                  <HeartPulse size={19} className="text-[#079f9d]" />
+                </div>
+                <p className="mt-3 text-[10px] font-semibold leading-5 text-[#526474]">
                   Surgery Care
                 </p>
               </div>
-              <div className="border-l border-white/15 px-4">
-                <CalendarCheck size={19} className="text-[#78d1c5]" />
-                <p className="mt-3 text-[10px] font-semibold leading-5 text-white/80">
+
+              <div className="border-l border-[#082747]/10 px-4">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf5f3]">
+                  <CalendarCheck size={19} className="text-[#079f9d]" />
+                </div>
+                <p className="mt-3 text-[10px] font-semibold leading-5 text-[#526474]">
                   OPD Assistance
                 </p>
               </div>
-              <div className="border-l border-white/15 pl-4">
-                <Hospital size={19} className="text-[#78d1c5]" />
-                <p className="mt-3 text-[10px] font-semibold leading-5 text-white/80">
+
+              <div className="border-l border-[#082747]/10 pl-4">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf5f3]">
+                  <Hospital size={19} className="text-[#079f9d]" />
+                </div>
+                <p className="mt-3 text-[10px] font-semibold leading-5 text-[#526474]">
                   IPD Assistance
                 </p>
               </div>
             </div>
           </div>
 
-          {/* HERO VISUAL */}
+          {/* RIGHT HERO VISUAL */}
           <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto">
-            <div className="absolute -inset-4 rounded-[2.5rem] border border-white/15" />
-            <div className="absolute -inset-8 rounded-[3rem] border border-white/[0.06]" />
+            <div className="absolute -inset-4 rounded-[2.5rem] border border-[#079f9d]/15" />
+            <div className="absolute -inset-8 rounded-[3rem] border border-[#082747]/[0.05]" />
 
-            <div className="relative aspect-[4/4.7] overflow-hidden rounded-[2rem] bg-[#173c50] shadow-2xl shadow-black/30">
+            <div className="relative aspect-[4/4.7] overflow-hidden rounded-[2rem] bg-[#eaf5f3] shadow-[0_35px_100px_rgba(8,39,71,0.14)]">
               <Image
                 src="/images/hero-carebuddy.jpg"
                 alt="CareBuddy providing practical assistance during a hospital journey"
@@ -225,45 +238,32 @@ export default function ServicesPage() {
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover transition-transform duration-[1500ms] hover:scale-105"
               />
+
+              {/* IMAGE OVERLAY FOR TEXT READABILITY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#061f35]/90 via-[#061f35]/10 to-transparent" />
 
               <div className="absolute bottom-8 left-8 right-8 md:bottom-10 md:left-10">
                 <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#9ce2d8]">
-                  SUPPORT BEYOND THE APPOINTMENT
+                  Support beyond the appointment
                 </p>
+
                 <h2 className="mt-4 max-w-sm text-3xl font-semibold leading-[1.12] tracking-[-0.045em] text-white md:text-4xl">
                   Because the journey around care matters too.
                 </h2>
               </div>
             </div>
-
-            <div className="absolute -bottom-7 -left-3 max-w-[245px] rounded-2xl border border-white/70 bg-white p-5 text-[#203244] shadow-2xl shadow-black/20 md:-left-10 md:p-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#eaf5f3]">
-                  <HeartHandshake size={21} className="text-[#079f9d]" />
-                </div>
-                <div>
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#079f9d]">
-                    THE CAREBUDDY EXPERIENCE
-                  </p>
-                  <p className="mt-1 text-xs font-bold text-[#082747]">
-                    Human support, in person
-                  </p>
-                </div>
-              </div>
-              <p className="mt-4 text-[10px] leading-6 text-slate-500">
-                Practical, non-clinical assistance for hospital journeys.
-              </p>
-            </div>
           </div>
         </div>
 
-        <div className="relative border-t border-white/10">
+        {/* BOTTOM INFORMATION BAR */}
+        <div className="relative border-t border-[#082747]/10">
           <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-5 px-6 py-5 md:px-12 lg:px-20">
-            <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-white/45">
-              THREE DISTINCT JOURNEYS. ONE THOUGHTFUL APPROACH.
+            <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#71808d]">
+              Three distinct journeys. One thoughtful approach.
             </p>
-            <p className="text-[10px] font-semibold text-white/70">
+
+            <p className="flex items-center gap-2 text-[10px] font-semibold text-[#082747]">
+              <span className="h-2 w-2 rounded-full bg-[#079f9d]" />
               Currently serving Delhi NCR
             </p>
           </div>
@@ -271,8 +271,8 @@ export default function ServicesPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="bg-white px-6 py-24 md:px-12 md:py-32 lg:px-20">
-        <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[1fr_.85fr] lg:items-end">
+      <section className="bg-white px-6 py-16 md:px-12 md:py-16 lg:px-20">
+        <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[1fr_.85fr] lg:items-end">
           <div>
             <p className="mb-6 text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#079f9d]">
               OUR APPROACH
@@ -288,16 +288,20 @@ export default function ServicesPage() {
           </div>
 
           <p className="max-w-lg text-[13px] leading-[2.1] text-slate-500 lg:ml-auto md:text-sm">
-            Healthcare journeys involve appointments, registrations,
-            queues, departments, diagnostics and many other practical
-            details. Our services are designed to help make these
-            non-clinical steps easier to navigate.
+            Healthcare journeys involve appointments, registrations, queues,
+            departments, diagnostics and many other practical details. Our
+            services are designed to help make these non-clinical steps easier
+            to navigate.
           </p>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-[1320px] grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-16 grid max-w-[1480px] grid-cols-1 gap-4 sm:grid-cols-3">
           {[
-            ["01", "Surgery Care", "Support around a planned surgical journey."],
+            [
+              "01",
+              "Surgery Care",
+              "Support around a planned surgical journey.",
+            ],
             ["02", "OPD Assistance", "Practical help with outpatient visits."],
             ["03", "IPD Assistance", "Coordination through a hospital stay."],
           ].map(([number, title, description]) => (
@@ -320,9 +324,8 @@ export default function ServicesPage() {
       </section>
 
       {/* SERVICE COLLECTION */}
-      <section className="bg-[#f1f6f3] px-6 py-24 md:px-12 md:py-32 lg:px-20">
-        <div className="mx-auto max-w-[1320px]">
-
+      <section className="bg-[#f1f6f3] px-6 py-16 md:px-12 md:py-16 lg:px-20">
+        <div className="mx-auto max-w-[1480px]">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#079f9d]">
@@ -336,8 +339,8 @@ export default function ServicesPage() {
             </div>
 
             <p className="max-w-sm text-[13px] leading-8 text-slate-500">
-              Explore the assistance that best fits your stage
-              of the healthcare journey.
+              Explore the assistance that best fits your stage of the healthcare
+              journey.
             </p>
           </div>
 
@@ -418,7 +421,9 @@ export default function ServicesPage() {
                         <Icon
                           size={22}
                           strokeWidth={1.5}
-                          className={isNavy ? "text-[#78d1c5]" : "text-[#079f9d]"}
+                          className={
+                            isNavy ? "text-[#78d1c5]" : "text-[#079f9d]"
+                          }
                         />
                       </div>
                       <span
@@ -511,9 +516,8 @@ export default function ServicesPage() {
       </section>
 
       {/* CAREBUDDY EXPERIENCE */}
-      <section className="bg-white px-6 py-24 md:px-12 md:py-32 lg:px-20">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-16 lg:grid-cols-[.9fr_1.1fr]">
-
+      <section className="bg-white px-6 py-16 md:px-12 md:py-16 lg:px-20">
+        <div className="mx-auto grid max-w-[1480px] items-center gap-16 lg:grid-cols-[.9fr_1.1fr]">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#079f9d]">
               THE CAREBUDDY EXPERIENCE
@@ -522,17 +526,14 @@ export default function ServicesPage() {
             <h2 className="mt-6 text-4xl font-semibold leading-[1.12] tracking-[-0.06em] text-[#082747] md:text-6xl">
               A real person.
               <br />
-              <span className="text-[#079f9d]">
-                A more supported journey.
-              </span>
+              <span className="text-[#079f9d]">A more supported journey.</span>
             </h2>
 
             <p className="mt-8 text-[13px] leading-[2.1] text-slate-500 md:text-sm">
-              Behind every service is a trained, verified CareBuddy
-              who can help with practical, non-clinical aspects of the
-              hospital journey. Depending on the booking, your
-              CareBuddy may meet you at the hospital or accompany
-              you from home.
+              Behind every service is a trained, verified CareBuddy who can help
+              with practical, non-clinical aspects of the hospital journey.
+              Depending on the booking, your CareBuddy may meet you at the
+              hospital or accompany you from home.
             </p>
 
             <Link
@@ -584,8 +585,8 @@ export default function ServicesPage() {
       </section>
 
       {/* HOW IT WORKS STRIP */}
-      <section className="bg-[#061f35] px-6 py-20 text-white md:px-12 md:py-24 lg:px-20">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-10 lg:grid-cols-[1fr_auto]">
+      <section className="bg-[#061f35] px-6 py-16 text-white md:px-12 md:py-16 lg:px-20">
+        <div className="mx-auto grid max-w-[1480px] items-center gap-10 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#78d1c5]">
               A SIMPLE PROCESS
@@ -594,8 +595,8 @@ export default function ServicesPage() {
               The right assistance begins with understanding your needs.
             </h2>
             <p className="mt-5 max-w-xl text-[13px] leading-8 text-white/55">
-              Discover how booking, coordination and CareBuddy
-              assistance come together in five clear steps.
+              Discover how booking, coordination and CareBuddy assistance come
+              together in five clear steps.
             </p>
           </div>
 
@@ -604,14 +605,17 @@ export default function ServicesPage() {
             className="group inline-flex min-h-[58px] items-center justify-between gap-7 rounded-full bg-[#079f9d] px-7 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-1 hover:bg-white hover:text-[#082747]"
           >
             Explore the process
-            <ArrowUpRight size={17} className="transition-transform group-hover:rotate-45" />
+            <ArrowUpRight
+              size={17}
+              className="transition-transform group-hover:rotate-45"
+            />
           </Link>
         </div>
       </section>
 
       {/* SERVICE AREA */}
-      <section className="bg-[#eaf5f3] px-6 py-20 md:px-12 md:py-24 lg:px-20">
-        <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-8 md:flex-row md:items-center">
+      <section className="bg-[#eaf5f3] px-6 py-16 md:px-12 md:py-16 lg:px-20">
+        <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#079f9d]">
               CURRENT SERVICE AVAILABILITY
@@ -622,8 +626,8 @@ export default function ServicesPage() {
             </h2>
 
             <p className="mt-5 max-w-xl text-[13px] leading-8 text-slate-500">
-              Samay Care services are currently available across
-              Delhi, Gurugram, Noida and Faridabad.
+              Samay Care services are currently available across Delhi,
+              Gurugram, Noida and Faridabad.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -649,36 +653,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* SERVICE BOUNDARIES */}
-      <section className="bg-white px-6 py-16 md:px-12 md:py-20 lg:px-20">
-        <div className="mx-auto flex max-w-[1100px] items-start gap-5 rounded-[1.5rem] border border-[#e5ece9] bg-[#f8faf8] p-7 md:p-10">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eaf5f3] text-[#079f9d]">
-            <ShieldCheck size={22} />
-          </div>
-
-          <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.23em] text-[#079f9d]">
-              CLEAR ROLES. THOUGHTFUL SUPPORT.
-            </p>
-            <h2 className="mt-3 text-lg font-semibold text-[#082747] md:text-xl">
-              Understanding our role
-            </h2>
-            <p className="mt-3 text-[12px] leading-7 text-slate-500 md:text-[13px]">
-              Samay Care is a healthcare convenience and coordination
-              platform. CareBuddies provide non-clinical assistance
-              with practical aspects of the hospital journey. Samay
-              Care is not a hospital, clinic, doctor marketplace,
-              pharmacy, diagnostic laboratory or nursing agency.
-              Medical advice, diagnosis, treatment and clinical care
-              remain with qualified healthcare professionals.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* FINAL CTA */}
       <CTA />
-
     </main>
   );
 }
