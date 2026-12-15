@@ -328,7 +328,7 @@ export default function Home() {
               </div>
 
               {/* Floating information card */}
-              <div className="absolute -bottom-7 right-0 z-10 w-[215px] rounded-2xl border border-[#e4eee9] bg-white p-4 shadow-[0_18px_45px_rgba(8,39,71,0.13)] sm:-right-4 sm:w-[245px] sm:p-5">
+              {/* <div className="absolute -bottom-7 right-0 z-10 w-[215px] rounded-2xl border border-[#e4eee9] bg-white p-4 shadow-[0_18px_45px_rgba(8,39,71,0.13)] sm:-right-4 sm:w-[245px] sm:p-5">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf5f3] text-[#079f9d]">
                     <HeartHandshake size={21} />
@@ -350,7 +350,7 @@ export default function Home() {
                     Trained & verified assistance
                   </span>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
 
